@@ -1,6 +1,6 @@
 {
   "source_file": "myfxbook_thisweek.json",
-  "updated_at": "2026-11-29T08:30:43Z",
+  "updated_at": "2026-11-29T17:06:39Z",
   "count": 333,
   "events": [
     {
@@ -3447,8 +3447,8 @@
       "time": "08:00",
       "timezone": "UTC",
       "impact": "High",
-      "forecast": "-10K",
-      "consensus": "-10K",
+      "forecast": "-4.8K",
+      "consensus": "-4.8K",
       "previous": "43.128K",
       "actual": "",
       "actual_state": "neutral",
