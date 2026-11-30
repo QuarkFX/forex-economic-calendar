@@ -1,6 +1,6 @@
 {
   "source_file": "forexfactory_thisweek.json",
-  "updated_at": "2026-11-29T01:00:36Z",
+  "updated_at": "2026-11-30T04:12:06Z",
   "count": 106,
   "events": [
     {
@@ -50,8 +50,8 @@
       "forecast": "2.0%",
       "consensus": "2.0%",
       "previous": "2.0%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-1.6%",
+      "actual_state": "worse",
       "raw_date": "Sun Nov 29 11:50pm"
     },
     {
@@ -67,8 +67,8 @@
       "forecast": "2.7%",
       "consensus": "2.7%",
       "previous": "2.4%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "3.6%",
+      "actual_state": "better",
       "raw_date": "Sun Nov 29 11:50pm"
     },
     {
@@ -84,7 +84,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "52.5",
-      "actual": "",
+      "actual": "57.0",
       "actual_state": "neutral",
       "raw_date": "Mon Nov 30 12:00am"
     },
@@ -118,7 +118,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "0.5%",
-      "actual": "",
+      "actual": "-0.3%",
       "actual_state": "neutral",
       "raw_date": "Mon Nov 30 12:00am"
     },
@@ -134,8 +134,8 @@
       "impact": "Low",
       "forecast": "1.4%",
       "consensus": "1.4%",
-      "previous": "1.8%",
-      "actual": "",
+      "previous": "3.2%",
+      "actual": "1.5%",
       "actual_state": "neutral",
       "raw_date": "Mon Nov 30 12:30am"
     },
@@ -151,9 +151,9 @@
       "impact": "Low",
       "forecast": "0.3%",
       "consensus": "0.3%",
-      "previous": "0.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "0.5%",
+      "actual": "0.1%",
+      "actual_state": "worse",
       "raw_date": "Mon Nov 30 12:30am"
     },
     {
@@ -169,8 +169,8 @@
       "forecast": "0.5%",
       "consensus": "0.5%",
       "previous": "0.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0.4%",
+      "actual_state": "worse",
       "raw_date": "Mon Nov 30 12:30am"
     },
     {
@@ -203,7 +203,7 @@
       "forecast": "49.4",
       "consensus": "49.4",
       "previous": "49.3",
-      "actual": "",
+      "actual": "49.4",
       "actual_state": "neutral",
       "raw_date": "Mon Nov 30 1:30am"
     },
@@ -220,7 +220,7 @@
       "forecast": "49.6",
       "consensus": "49.6",
       "previous": "49.7",
-      "actual": "",
+      "actual": "49.7",
       "actual_state": "neutral",
       "raw_date": "Mon Nov 30 1:30am"
     },
