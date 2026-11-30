@@ -1,6 +1,6 @@
 {
   "source_file": "forexfactory_thisweek.json",
-  "updated_at": "2026-11-30T04:12:06Z",
+  "updated_at": "2026-11-30T15:22:54Z",
   "count": 106,
   "events": [
     {
@@ -101,8 +101,8 @@
       "forecast": "-0.3%",
       "consensus": "-0.3%",
       "previous": "-0.2%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-0.5%",
+      "actual_state": "worse",
       "raw_date": "Mon Nov 30 All Day"
     },
     {
@@ -237,8 +237,8 @@
       "forecast": "-6.8%",
       "consensus": "-6.8%",
       "previous": "-2.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-10.0%",
+      "actual_state": "worse",
       "raw_date": "Mon Nov 30 5:00am"
     },
     {
@@ -254,8 +254,8 @@
       "forecast": "1.3%",
       "consensus": "1.3%",
       "previous": "2.1%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "1.8%",
+      "actual_state": "better",
       "raw_date": "Mon Nov 30 7:00am"
     },
     {
@@ -270,9 +270,9 @@
       "impact": "Low",
       "forecast": "1.5%",
       "consensus": "1.5%",
-      "previous": "-2.0%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-1.8%",
+      "actual": "0.5%",
+      "actual_state": "worse",
       "raw_date": "Mon Nov 30 7:00am"
     },
     {
@@ -287,9 +287,9 @@
       "impact": "Low",
       "forecast": "0.2%",
       "consensus": "0.2%",
-      "previous": "1.9%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "1.7%",
+      "actual": "-0.1%",
+      "actual_state": "worse",
       "raw_date": "Mon Nov 30 8:00am"
     },
     {
@@ -305,8 +305,8 @@
       "forecast": "107.9",
       "consensus": "107.9",
       "previous": "107.6",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "106.1",
+      "actual_state": "worse",
       "raw_date": "Mon Nov 30 8:00am"
     },
     {
@@ -321,8 +321,8 @@
       "impact": "Low",
       "forecast": "0.2%",
       "consensus": "0.2%",
-      "previous": "0.1%",
-      "actual": "",
+      "previous": "0.0%",
+      "actual": "0.2%",
       "actual_state": "neutral",
       "raw_date": "Mon Nov 30 9:30am"
     },
@@ -338,8 +338,8 @@
       "impact": "Low",
       "forecast": "53K",
       "consensus": "53K",
-      "previous": "53K",
-      "actual": "",
+      "previous": "54K",
+      "actual": "54K",
       "actual_state": "neutral",
       "raw_date": "Mon Nov 30 9:30am"
     },
@@ -347,18 +347,18 @@
       "id": "ff_150773",
       "title": "Net Lending to Individuals m/m",
       "country": "GBP",
-      "datetime": "2026-11-30T09:30:00Z",
-      "timestamp": 1796031000,
+      "datetime": "2026-11-30T09:32:00Z",
+      "timestamp": 1796031120,
       "date": "2026-11-30",
-      "time": "09:30",
+      "time": "09:32",
       "timezone": "UTC",
       "impact": "Low",
       "forecast": "5.6B",
       "consensus": "5.6B",
-      "previous": "5.8B",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Mon Nov 30 9:30am"
+      "previous": "5.7B",
+      "actual": "5.9B",
+      "actual_state": "better",
+      "raw_date": "Mon Nov 30 9:32am"
     },
     {
       "id": "ff_147729",
@@ -373,8 +373,8 @@
       "forecast": "-0.2%",
       "consensus": "-0.2%",
       "previous": "1.0%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-0.3%",
+      "actual_state": "worse",
       "raw_date": "Mon Nov 30 10:00am"
     },
     {
@@ -390,8 +390,8 @@
       "forecast": "-0.1%",
       "consensus": "-0.1%",
       "previous": "0.0%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-0.3%",
+      "actual_state": "worse",
       "raw_date": "Mon Nov 30 1:30pm"
     },
     {
@@ -424,8 +424,8 @@
       "forecast": "54.2",
       "consensus": "54.2",
       "previous": "55.3",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "57.4",
+      "actual_state": "better",
       "raw_date": "Mon Nov 30 2:45pm"
     },
     {
