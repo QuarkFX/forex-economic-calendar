@@ -1,7 +1,7 @@
 {
   "source_file": "myfxbook_thisweek.json",
-  "updated_at": "2026-11-30T15:23:36Z",
-  "count": 333,
+  "updated_at": "2026-12-01T05:58:02Z",
+  "count": 334,
   "events": [
     {
       "id": "mfb_317369",
@@ -1733,8 +1733,8 @@
       "forecast": "10.2",
       "consensus": "10.2",
       "previous": "13.4",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "6.8",
+      "actual_state": "worse",
       "raw_date": "Monday, Nov 30, 2026"
     },
     {
@@ -1750,7 +1750,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "4.34%",
-      "actual": "",
+      "actual": "4.37%",
       "actual_state": "neutral",
       "raw_date": "Monday, Nov 30, 2026"
     },
@@ -1767,8 +1767,8 @@
       "forecast": "4.109%",
       "consensus": "4.109%",
       "previous": "4.18%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "4.22%",
+      "actual_state": "worse",
       "raw_date": "Monday, Nov 30, 2026"
     },
     {
@@ -1784,7 +1784,7 @@
       "forecast": "2.4%",
       "consensus": "2.4%",
       "previous": "2.4%",
-      "actual": "",
+      "actual": "2.4%",
       "actual_state": "neutral",
       "raw_date": "Monday, Nov 30, 2026"
     },
@@ -1801,7 +1801,7 @@
       "forecast": "1.19",
       "consensus": "1.19",
       "previous": "1.19",
-      "actual": "",
+      "actual": "1.19",
       "actual_state": "neutral",
       "raw_date": "Monday, Nov 30, 2026"
     },
@@ -1818,8 +1818,8 @@
       "forecast": "4.3%",
       "consensus": "4.3%",
       "previous": "1.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "5.4%",
+      "actual_state": "better",
       "raw_date": "Monday, Nov 30, 2026"
     },
     {
@@ -1840,23 +1840,6 @@
       "raw_date": "Tuesday, Dec 01, 2026"
     },
     {
-      "id": "mfb_317176",
-      "title": "Consumer Confidence (Nov)",
-      "country": "EUR",
-      "datetime": "2026-12-01T00:01:00Z",
-      "timestamp": 1796083260,
-      "date": "2026-12-01",
-      "time": "00:01",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "61.7",
-      "consensus": "61.7",
-      "previous": "61.6",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Tuesday, Dec 01, 2026"
-    },
-    {
       "id": "mfb_317569",
       "title": "BRC Shop Price Inflation (Nov)",
       "country": "GBP",
@@ -1869,7 +1852,7 @@
       "forecast": "2.2%",
       "consensus": "2.2%",
       "previous": "2.1%",
-      "actual": "",
+      "actual": "2.2%",
       "actual_state": "neutral",
       "raw_date": "Tuesday, Dec 01, 2026"
     },
@@ -1885,9 +1868,9 @@
       "impact": "Low",
       "forecast": "-A$25.5B",
       "consensus": "-A$25.5B",
-      "previous": "-A$27.2B",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-A$32.8B",
+      "actual": "-A$37.7B",
+      "actual_state": "worse",
       "raw_date": "Tuesday, Dec 01, 2026"
     },
     {
@@ -1903,8 +1886,8 @@
       "forecast": "-0.1%",
       "consensus": "-0.1%",
       "previous": "0.1%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-0.9%",
+      "actual_state": "worse",
       "raw_date": "Tuesday, Dec 01, 2026"
     },
     {
@@ -1919,9 +1902,9 @@
       "impact": "Medium",
       "forecast": "-3.6%",
       "consensus": "-3.6%",
-      "previous": "5.1%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "3.3%",
+      "actual": "-1.1%",
+      "actual_state": "better",
       "raw_date": "Tuesday, Dec 01, 2026"
     },
     {
@@ -1936,9 +1919,9 @@
       "impact": "Low",
       "forecast": "7.3%",
       "consensus": "7.3%",
-      "previous": "-0.8%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-2.6%",
+      "actual": "5.1%",
+      "actual_state": "worse",
       "raw_date": "Tuesday, Dec 01, 2026"
     },
     {
@@ -1953,9 +1936,9 @@
       "impact": "Low",
       "forecast": "-0.8%",
       "consensus": "-0.8%",
-      "previous": "-5.3%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-5%",
+      "actual": "-2.5%",
+      "actual_state": "worse",
       "raw_date": "Tuesday, Dec 01, 2026"
     },
     {
@@ -1971,7 +1954,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "3.471%",
-      "actual": "",
+      "actual": "3.5%",
       "actual_state": "neutral",
       "raw_date": "Tuesday, Dec 01, 2026"
     },
@@ -1988,8 +1971,8 @@
       "forecast": "3.009%",
       "consensus": "3.009%",
       "previous": "3.051%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "3.053%",
+      "actual_state": "better",
       "raw_date": "Tuesday, Dec 01, 2026"
     },
     {
@@ -2005,7 +1988,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "3.185%",
-      "actual": "",
+      "actual": "3.191%",
       "actual_state": "neutral",
       "raw_date": "Tuesday, Dec 01, 2026"
     },
@@ -2022,8 +2005,8 @@
       "forecast": "11.6%",
       "consensus": "11.6%",
       "previous": "12.5%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "8.1%",
+      "actual_state": "worse",
       "raw_date": "Tuesday, Dec 01, 2026"
     },
     {
@@ -2039,8 +2022,8 @@
       "forecast": "3.7%",
       "consensus": "3.7%",
       "previous": "3.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "3.4%",
+      "actual_state": "worse",
       "raw_date": "Tuesday, Dec 01, 2026"
     },
     {
@@ -2056,8 +2039,8 @@
       "forecast": "2.5%",
       "consensus": "2.5%",
       "previous": "2.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "3.2%",
+      "actual_state": "better",
       "raw_date": "Tuesday, Dec 01, 2026"
     },
     {
@@ -3285,6 +3268,23 @@
       "raw_date": "Tuesday, Dec 01, 2026"
     },
     {
+      "id": "mfb_317176",
+      "title": "Consumer Confidence (Nov)",
+      "country": "EUR",
+      "datetime": "2026-12-02T00:01:00Z",
+      "timestamp": 1796169660,
+      "date": "2026-12-02",
+      "time": "00:01",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "61.7",
+      "consensus": "61.7",
+      "previous": "61.6",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Wednesday, Dec 02, 2026"
+    },
+    {
       "id": "mfb_317706",
       "title": "GDP Growth Rate YoY (Q3)",
       "country": "AUD",
@@ -3365,6 +3365,23 @@
       "forecast": "0.5%",
       "consensus": "0.5%",
       "previous": "0.4%",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Wednesday, Dec 02, 2026"
+    },
+    {
+      "id": "mfb_321174",
+      "title": "BoJ JGB Purchase",
+      "country": "JPY",
+      "datetime": "2026-12-02T03:35:00Z",
+      "timestamp": 1796182500,
+      "date": "2026-12-02",
+      "time": "03:35",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "",
+      "consensus": "",
+      "previous": "",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 02, 2026"
