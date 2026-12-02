@@ -1,6 +1,6 @@
 {
   "source_file": "forexfactory_21days.json",
-  "updated_at": "2026-12-01T05:57:28Z",
+  "updated_at": "2026-12-02T01:08:20Z",
   "count": 279,
   "events": [
     {
@@ -1818,7 +1818,7 @@
       "forecast": "15.8M",
       "consensus": "15.8M",
       "previous": "15.5M",
-      "actual": "",
+      "actual": "15.7M",
       "actual_state": "neutral",
       "raw_date": "Tue Dec 1 All Day"
     },
@@ -1936,8 +1936,8 @@
       "impact": "Low",
       "forecast": "-0.2%",
       "consensus": "-0.2%",
-      "previous": "0.0%",
-      "actual": "",
+      "previous": "-0.1%",
+      "actual": "-0.2%",
       "actual_state": "neutral",
       "raw_date": "Tue Dec 1 7:00am"
     },
@@ -1953,9 +1953,9 @@
       "impact": "Low",
       "forecast": "1.8%",
       "consensus": "1.8%",
-      "previous": "1.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "2.0%",
+      "actual": "3.8%",
+      "actual_state": "better",
       "raw_date": "Tue Dec 1 7:30am"
     },
     {
@@ -1988,7 +1988,7 @@
       "forecast": "52.5",
       "consensus": "52.5",
       "previous": "52.2",
-      "actual": "",
+      "actual": "52.3",
       "actual_state": "neutral",
       "raw_date": "Tue Dec 1 8:15am"
     },
@@ -2005,8 +2005,8 @@
       "forecast": "56.2",
       "consensus": "56.2",
       "previous": "56.7",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "56.7",
+      "actual_state": "better",
       "raw_date": "Tue Dec 1 8:30am"
     },
     {
@@ -2022,8 +2022,8 @@
       "forecast": "50.0",
       "consensus": "50.0",
       "previous": "49.4",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "50.6",
+      "actual_state": "better",
       "raw_date": "Tue Dec 1 8:45am"
     },
     {
@@ -2039,7 +2039,7 @@
       "forecast": "47.9",
       "consensus": "47.9",
       "previous": "47.9",
-      "actual": "",
+      "actual": "47.6",
       "actual_state": "neutral",
       "raw_date": "Tue Dec 1 8:50am"
     },
@@ -2056,7 +2056,7 @@
       "forecast": "55.0",
       "consensus": "55.0",
       "previous": "55.0",
-      "actual": "",
+      "actual": "55.1",
       "actual_state": "neutral",
       "raw_date": "Tue Dec 1 8:55am"
     },
@@ -2090,7 +2090,7 @@
       "forecast": "52.9",
       "consensus": "52.9",
       "previous": "52.9",
-      "actual": "",
+      "actual": "53.0",
       "actual_state": "neutral",
       "raw_date": "Tue Dec 1 9:00am"
     },
@@ -2107,7 +2107,7 @@
       "forecast": "52.7",
       "consensus": "52.7",
       "previous": "52.7",
-      "actual": "",
+      "actual": "53.0",
       "actual_state": "neutral",
       "raw_date": "Tue Dec 1 9:30am"
     },
@@ -2124,8 +2124,8 @@
       "forecast": "3.8%",
       "consensus": "3.8%",
       "previous": "4.0%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "3.7%",
+      "actual_state": "worse",
       "raw_date": "Tue Dec 1 10:00am"
     },
     {
@@ -2141,8 +2141,8 @@
       "forecast": "2.6%",
       "consensus": "2.6%",
       "previous": "2.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "2.4%",
+      "actual_state": "worse",
       "raw_date": "Tue Dec 1 10:00am"
     },
     {
@@ -2163,6 +2163,23 @@
       "raw_date": "Tue Dec 1 12:50pm"
     },
     {
+      "id": "ff_149405",
+      "title": "GDT Price Index",
+      "country": "NZD",
+      "datetime": "2026-12-01T14:13:00Z",
+      "timestamp": 1796134380,
+      "date": "2026-12-01",
+      "time": "14:13",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "",
+      "consensus": "",
+      "previous": "0.0%",
+      "actual": "-3.6%",
+      "actual_state": "neutral",
+      "raw_date": "Tue Dec 1 2:13pm"
+    },
+    {
       "id": "ff_146876",
       "title": "Manufacturing PMI",
       "country": "CAD",
@@ -2175,7 +2192,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "49.6",
-      "actual": "",
+      "actual": "50.1",
       "actual_state": "neutral",
       "raw_date": "Tue Dec 1 2:30pm"
     },
@@ -2192,8 +2209,8 @@
       "forecast": "54.5",
       "consensus": "54.5",
       "previous": "54.5",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "53.8",
+      "actual_state": "worse",
       "raw_date": "Tue Dec 1 2:45pm"
     },
     {
@@ -2208,9 +2225,9 @@
       "impact": "Low",
       "forecast": "0.7%",
       "consensus": "0.7%",
-      "previous": "-1.9%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-1.2%",
+      "actual": "1.7%",
+      "actual_state": "better",
       "raw_date": "Tue Dec 1 3:00pm"
     },
     {
@@ -2243,8 +2260,8 @@
       "forecast": "55.0",
       "consensus": "55.0",
       "previous": "55.5",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "55.4",
+      "actual_state": "better",
       "raw_date": "Tue Dec 1 3:00pm"
     },
     {
@@ -2260,8 +2277,8 @@
       "forecast": "71.4",
       "consensus": "71.4",
       "previous": "75.2",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "70.2",
+      "actual_state": "worse",
       "raw_date": "Tue Dec 1 3:00pm"
     },
     {
@@ -2276,44 +2293,27 @@
       "impact": "Medium",
       "forecast": "7.44M",
       "consensus": "7.44M",
-      "previous": "7.52M",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "7.53M",
+      "actual": "7.74M",
+      "actual_state": "better",
       "raw_date": "Tue Dec 1 3:00pm"
     },
     {
       "id": "ff_149084",
       "title": "RCM/TIPP Economic Optimism",
       "country": "USD",
-      "datetime": "2026-12-01T15:10:00Z",
-      "timestamp": 1796137800,
+      "datetime": "2026-12-01T15:02:00Z",
+      "timestamp": 1796137320,
       "date": "2026-12-01",
-      "time": "Tentative",
+      "time": "15:02",
       "timezone": "UTC",
       "impact": "Low",
       "forecast": "49.3",
       "consensus": "49.3",
       "previous": "48.5",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Tue Dec 1 Tentative"
-    },
-    {
-      "id": "ff_149405",
-      "title": "GDT Price Index",
-      "country": "NZD",
-      "datetime": "2026-12-01T15:50:00Z",
-      "timestamp": 1796140200,
-      "date": "2026-12-01",
-      "time": "Tentative",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "",
-      "consensus": "",
-      "previous": "0.0%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Tue Dec 1 Tentative"
+      "actual": "45.4",
+      "actual_state": "worse",
+      "raw_date": "Tue Dec 1 3:02pm"
     },
     {
       "id": "ff_147102",
@@ -2344,8 +2344,8 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "-7.9%",
-      "actual": "",
+      "previous": "-8.0%",
+      "actual": "-1.1%",
       "actual_state": "neutral",
       "raw_date": "Tue Dec 1 9:45pm"
     },
@@ -2361,9 +2361,9 @@
       "impact": "Low",
       "forecast": "3.1%",
       "consensus": "3.1%",
-      "previous": "-9.0%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-8.7%",
+      "actual": "0.2%",
+      "actual_state": "worse",
       "raw_date": "Tue Dec 1 9:45pm"
     },
     {
@@ -2379,8 +2379,8 @@
       "forecast": "-11.2%",
       "consensus": "-11.2%",
       "previous": "-13.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-13.4%",
+      "actual_state": "worse",
       "raw_date": "Tue Dec 1 11:50pm"
     },
     {
@@ -2395,9 +2395,9 @@
       "impact": "High",
       "forecast": "0.5%",
       "consensus": "0.5%",
-      "previous": "0.4%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "0.5%",
+      "actual": "0.3%",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 2 12:30am"
     },
     {
@@ -2563,8 +2563,8 @@
       "time": "15:30",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "",
-      "consensus": "",
+      "forecast": "1.0M",
+      "consensus": "1.0M",
       "previous": "1.1M",
       "actual": "",
       "actual_state": "neutral",
@@ -2835,8 +2835,8 @@
       "time": "13:30",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "190K",
-      "consensus": "190K",
+      "forecast": "192K",
+      "consensus": "192K",
       "previous": "189K",
       "actual": "",
       "actual_state": "neutral",
@@ -2852,8 +2852,8 @@
       "time": "14:45",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "54.8",
-      "consensus": "54.8",
+      "forecast": "54.7",
+      "consensus": "54.7",
       "previous": "54.7",
       "actual": "",
       "actual_state": "neutral",
@@ -2903,8 +2903,8 @@
       "time": "15:30",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "",
-      "consensus": "",
+      "forecast": "-21B",
+      "consensus": "-21B",
       "previous": "-24B",
       "actual": "",
       "actual_state": "neutral",
@@ -3022,8 +3022,8 @@
       "time": "13:30",
       "timezone": "UTC",
       "impact": "High",
-      "forecast": "94K",
-      "consensus": "94K",
+      "forecast": "92K",
+      "consensus": "92K",
       "previous": "165K",
       "actual": "",
       "actual_state": "neutral",
