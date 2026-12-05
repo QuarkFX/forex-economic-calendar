@@ -1,7 +1,7 @@
 {
   "source_file": "myfxbook_thisweek.json",
-  "updated_at": "2026-12-04T19:33:20Z",
-  "count": 334,
+  "updated_at": "2026-12-05T02:05:39Z",
+  "count": 332,
   "events": [
     {
       "id": "mfb_317369",
@@ -5646,40 +5646,6 @@
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Saturday, Dec 05, 2026"
-    },
-    {
-      "id": "mfb_317947",
-      "title": "Inflation Rate MoM (Nov)",
-      "country": "USD",
-      "datetime": "2026-12-07T16:00:00Z",
-      "timestamp": 1796659200,
-      "date": "2026-12-07",
-      "time": "16:00",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "0.1%",
-      "consensus": "0.1%",
-      "previous": "0.58%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Monday, Dec 07, 2026"
-    },
-    {
-      "id": "mfb_317961",
-      "title": "Inflation Rate YoY (Nov)",
-      "country": "USD",
-      "datetime": "2026-12-07T16:00:00Z",
-      "timestamp": 1796659200,
-      "date": "2026-12-07",
-      "time": "16:00",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "3.9%",
-      "consensus": "3.9%",
-      "previous": "3.91%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Monday, Dec 07, 2026"
     }
   ]
 }
