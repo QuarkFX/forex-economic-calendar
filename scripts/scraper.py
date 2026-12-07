@@ -18,25 +18,33 @@ def _compute_events_hash(events):
     payload = json.dumps(events or [], sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
+def _warn(message):
+    """Print a warning; on GitHub Actions it is also raised as an annotation on the run summary."""
+    prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") == "true" else ""
+    print(f"{prefix}{message}")
+
 def save_json(data, filename):
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     filepath = os.path.join(OUTPUT_DIR, filename)
 
     existing_events = []
     existing_hash = None
+    existing_updated_at = None
 
     if os.path.exists(filepath):
         try:
             with open(filepath, "r", encoding="utf-8") as f:
                 existing_data = json.load(f)
                 existing_events = existing_data.get("events", [])
+                existing_updated_at = existing_data.get("updated_at")
                 existing_hash = _compute_events_hash(existing_events)
         except Exception as e:
             print(f"[Scraper] Warning reading existing {filename}: {e}")
 
     # Fail-safe 1: Never overwrite valid existing data with an empty list
     if (not data or len(data) == 0) and existing_events:
-        print(f"[Scraper] Warning: Scraped data for {filename} is empty. Retaining previous valid file.")
+        _warn(f"[Scraper] Warning: Scraped data for {filename} is empty. "
+              f"Retaining previous valid file (last updated {existing_updated_at or 'unknown'}).")
         return filepath
 
     # Fail-safe 2: Prevent partial wipeout on 21-day datasets if sub-queries failed

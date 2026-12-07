@@ -1,5 +1,6 @@
 import os
 import re
+import sys
 import json
 import time
 import hashlib
@@ -20,6 +21,10 @@ MONTH_MAP = {
 # unless this cookie is set. Rendering in UTC makes the printed day of every event, including
 # "All Day" events, match the Forex Factory GMT view regardless of where the scraper runs.
 FF_TIMEZONE_COOKIES = {"fftimezone": "Etc%2FUTC"}
+FF_UTC_TIMEZONE_NAME = "Etc/UTC"
+
+# Page titles Cloudflare uses for its bot challenge / block pages
+CHALLENGE_TITLES = ("Just a moment", "Attention Required", "Cloudflare")
 
 IMPACT_MAP = {"high": "High", "medium": "Medium", "low": "Low", "holiday": "Non-Economic"}
 IMPACT_CLASS_MAP = (("impact-red", "High"), ("impact-ora", "Medium"), ("impact-yel", "Low"), ("impact-gra", "Non-Economic"))
@@ -42,6 +47,26 @@ def _week_key(offset_weeks=0):
     today = datetime.now(timezone.utc).date()
     sunday = today - timedelta(days=(today.weekday() + 1) % 7)
     return (sunday + timedelta(weeks=offset_weeks)).isoformat()
+
+def _page_title(html_text):
+    """Return the <title> of a page, used to identify Cloudflare challenge pages in logs."""
+    m = re.search(r'<title[^>]*>(.*?)</title>', html_text or "", re.IGNORECASE | re.DOTALL)
+    return m.group(1).strip() if m else ""
+
+def _is_challenge_title(title):
+    return any(marker in (title or "") for marker in CHALLENGE_TITLES)
+
+def _page_timezone_name(html_text):
+    """Return the display timezone Forex Factory rendered the page in (window.FF.timezone_name)."""
+    m = re.search(r"timezone_name:\s*'([^']*)'", html_text or "")
+    return m.group(1) if m else None
+
+def _is_cloudflare_challenge(response):
+    """True when Cloudflare answered with a bot challenge instead of the calendar page."""
+    if response.status_code not in (403, 503):
+        return False
+    headers = getattr(response, "headers", None) or {}
+    return headers.get("cf-mitigated") == "challenge" or _is_challenge_title(_page_title(response.text))
 
 def _extract_calendar_days(html_text):
     """Extract the `days` array embedded in window.calendarComponentStates on the calendar page."""
@@ -183,9 +208,21 @@ class ForexFactoryScraper:
     def __init__(self):
         self.base_url = "https://www.forexfactory.com/calendar"
         self.session = requests.Session()
+        # Set once Cloudflare challenges plain HTTP; later pages go straight to the browser
+        self._http_blocked = False
+        self.sb_context = None
+        self.sb = None
+        self._sb_failed = False
 
     def close(self):
-        """Close HTTP session to prevent socket leaks."""
+        """Close the browser context and HTTP session to prevent resource leaks."""
+        if self.sb_context:
+            try:
+                self.sb_context.__exit__(None, None, None)
+            except Exception:
+                pass
+            self.sb_context = None
+            self.sb = None
         try:
             self.session.close()
         except Exception:
@@ -368,25 +405,135 @@ class ForexFactoryScraper:
         return events
 
     def _scrape_html_calendar(self, query, max_retries=3):
+        """
+        Fetch one calendar week.
+
+        Plain HTTP with TLS impersonation is tried first because it is fast. Cloudflare serves a
+        bot challenge (HTTP 403 "Just a moment...") to datacenter IPs such as GitHub Actions
+        runners, which plain HTTP cannot pass, so the page is then loaded in a SeleniumBase
+        UC + CDP browser that solves the challenge.
+        """
         url = f"{self.base_url}?{query}"
+        if not self._http_blocked:
+            events = self._fetch_events_http(url, max_retries)
+            if events:
+                return events
+        return self._fetch_events_uc(url)
+
+    def _fetch_events_http(self, url, max_retries=3):
+        """Fetch and parse a calendar page with curl_cffi. Returns [] on failure."""
         for attempt in range(1, max_retries + 1):
             try:
                 r = self.session.get(url, impersonate="safari15_3", timeout=25, cookies=FF_TIMEZONE_COOKIES)
                 if r.status_code == 200:
-                    tz_name = re.search(r"timezone_name:\s*'([^']*)'", r.text)
-                    if tz_name and tz_name.group(1) != "Etc/UTC":
-                        print(f"[ForexFactory] Warning: page rendered in {tz_name.group(1)} instead of UTC for {url}")
+                    tz_name = _page_timezone_name(r.text)
+                    if tz_name and tz_name != FF_UTC_TIMEZONE_NAME:
+                        print(f"[ForexFactory] Warning: page rendered in {tz_name} instead of UTC for {url}")
                     events = self._parse_html(r.text)
                     if events:
                         return events
                     # A 200 page without events is usually a bot challenge; retry instead of giving up
                     print(f"[ForexFactory] No events parsed from {url} (attempt {attempt}).")
                     time.sleep(2 * attempt)
-                elif r.status_code in [403, 429]:
-                    time.sleep(2 * attempt)
-                else:
-                    time.sleep(1)
+                    continue
+
+                print(f"[ForexFactory] HTTP {r.status_code} for {url} (attempt {attempt}). Title: '{_page_title(r.text)}'")
+                if _is_cloudflare_challenge(r):
+                    # The challenge is tied to the IP, so retrying plain HTTP only wastes time
+                    print("[ForexFactory] Cloudflare challenge on plain HTTP. Switching to the browser engine.")
+                    self._http_blocked = True
+                    return []
+                time.sleep(2 * attempt if r.status_code == 429 else 1)
             except Exception as e:
                 print(f"[ForexFactory] Scrape attempt {attempt} error for {url}: {e}")
                 time.sleep(1.5 * attempt)
+        return []
+
+    def _get_sb(self):
+        """Lazy-initialize a SeleniumBase UC + CDP Mode browser (headed inside Xvfb on Linux)."""
+        if self.sb is not None:
+            return self.sb
+        if self._sb_failed:
+            return None
+
+        print("[ForexFactory] Initializing SeleniumBase UC + CDP Mode session...")
+        try:
+            from seleniumbase import SB
+
+            is_linux = sys.platform.startswith("linux")
+            # Linux runs headed inside a virtual display (Xvfb) so Turnstile can be clicked.
+            self.sb_context = SB(uc=True, test=False, xvfb=is_linux, headless=not is_linux)
+            self.sb = self.sb_context.__enter__()
+            return self.sb
+        except Exception as e:
+            print(f"[ForexFactory] Failed to start SeleniumBase UC + CDP session: {e}")
+            self._sb_failed = True
+            self.sb_context = None
+            self.sb = None
+            return None
+
+    def _pin_utc_timezone(self, sb):
+        """Set the fftimezone cookie in the browser so the next page load renders in UTC."""
+        cdp = getattr(sb, "cdp", None)
+        if cdp is None:
+            return False
+        try:
+            cdp.evaluate(
+                "if (location.hostname.endsWith('forexfactory.com')) {"
+                " document.cookie = 'fftimezone=Etc%2FUTC; path=/; max-age=31536000; secure'; } 1"
+            )
+            return True
+        except Exception as e:
+            print(f"[ForexFactory UC+CDP] Timezone cookie notice: {e}")
+            return False
+
+    def _load_page_uc(self, sb, url):
+        """Navigate to url, solve a Cloudflare challenge if one is shown, and return the page HTML."""
+        sb.activate_cdp_mode(url)
+        sb.sleep(2)
+        for check in range(12):
+            title = sb.get_title() or ""
+            if not _is_challenge_title(title):
+                break
+            print(f"[ForexFactory UC+CDP] Challenge detected for {url} (check {check + 1}): '{title}'. Solving...")
+            try:
+                if hasattr(sb, "solve_captcha"):
+                    sb.solve_captcha()
+                elif hasattr(sb, "click_captcha"):
+                    sb.click_captcha()
+                elif hasattr(sb, "uc_gui_click_cf"):
+                    sb.uc_gui_click_cf()
+                elif hasattr(sb, "uc_gui_click_captcha"):
+                    sb.uc_gui_click_captcha()
+            except Exception as ce:
+                print(f"[ForexFactory UC+CDP] Captcha solve notice: {ce}")
+            sb.sleep(3)
+        return sb.get_page_source() or ""
+
+    def _fetch_events_uc(self, url, max_retries=2):
+        """Fetch and parse a calendar page in the SeleniumBase browser. Returns [] on failure."""
+        sb = self._get_sb()
+        if not sb:
+            return []
+
+        for attempt in range(1, max_retries + 1):
+            try:
+                html = self._load_page_uc(sb, url)
+                tz_name = _page_timezone_name(html)
+                if tz_name and tz_name != FF_UTC_TIMEZONE_NAME and self._pin_utc_timezone(sb):
+                    # A fresh browser gets the IP-based timezone; reload once with the UTC cookie set
+                    html = self._load_page_uc(sb, url)
+                    tz_name = _page_timezone_name(html)
+                if tz_name and tz_name != FF_UTC_TIMEZONE_NAME:
+                    print(f"[ForexFactory UC+CDP] Warning: page rendered in {tz_name} instead of UTC for {url}")
+
+                events = self._parse_html(html)
+                if events:
+                    print(f"[ForexFactory UC+CDP] Parsed {len(events)} events from {url}")
+                    return events
+                print(f"[ForexFactory UC+CDP] No events parsed from {url} (attempt {attempt}). Title: '{_page_title(html)}'")
+                sb.sleep(2 * attempt)
+            except Exception as e:
+                print(f"[ForexFactory UC+CDP] Attempt {attempt} error for {url}: {e}")
+                time.sleep(2)
         return []

@@ -170,6 +170,68 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(scraper.session.get.call_count, 2)
 
 
+CHALLENGE_PAGE = "<html><head><title>Just a moment...</title></head><body></body></html>"
+
+
+class FakeSB:
+    """Minimal stand-in for a SeleniumBase UC + CDP session that serves canned pages per navigation."""
+
+    def __init__(self, pages):
+        self.pages = list(pages)
+        self.visits = []
+        self.cdp = mock.Mock()
+        self._html = ""
+
+    def activate_cdp_mode(self, url):
+        self.visits.append(url)
+        self._html = self.pages.pop(0)
+
+    def solve_captcha(self):
+        self._html = self.pages.pop(0)
+
+    def sleep(self, seconds):
+        pass
+
+    def get_title(self):
+        return ffs._page_title(self._html)
+
+    def get_page_source(self):
+        return self._html
+
+
+class BrowserFallbackTests(unittest.TestCase):
+    def test_cloudflare_403_switches_to_browser_without_http_retries(self):
+        scraper = ffs.ForexFactoryScraper()
+        blocked = mock.Mock(status_code=403, text=CHALLENGE_PAGE, headers={"cf-mitigated": "challenge"})
+        scraper.session = mock.Mock(get=mock.Mock(return_value=blocked))
+        sb = FakeSB([CHALLENGE_PAGE, _page(DAYS)])
+        scraper._get_sb = mock.Mock(return_value=sb)
+        with mock.patch.object(ffs.time, "sleep"):
+            self.assertEqual(len(scraper._scrape_html_calendar("week=this")), 7)
+            self.assertEqual(scraper.session.get.call_count, 1)
+
+            # Later weeks go straight to the browser
+            sb.pages.append(_page(DAYS))
+            self.assertEqual(len(scraper._scrape_html_calendar("week=next")), 7)
+        self.assertEqual(scraper.session.get.call_count, 1)
+        self.assertEqual(sb.visits[-1], "https://www.forexfactory.com/calendar?week=next")
+
+    def test_browser_reloads_page_in_utc(self):
+        scraper = ffs.ForexFactoryScraper()
+        sb = FakeSB([_page(DAYS, timezone_name="America/Los_Angeles"), _page(DAYS)])
+        scraper._get_sb = mock.Mock(return_value=sb)
+        events = scraper._fetch_events_uc("https://www.forexfactory.com/calendar?week=this")
+        self.assertEqual(len(events), 7)
+        self.assertEqual(len(sb.visits), 2)
+        self.assertIn("fftimezone=Etc%2FUTC", sb.cdp.evaluate.call_args.args[0])
+
+    def test_returns_empty_when_browser_is_unavailable(self):
+        scraper = ffs.ForexFactoryScraper()
+        scraper._http_blocked = True
+        scraper._get_sb = mock.Mock(return_value=None)
+        self.assertEqual(scraper._scrape_html_calendar("week=this"), [])
+
+
 class ImpactTests(unittest.TestCase):
     def test_falls_back_to_folder_icon_class(self):
         self.assertEqual(ffs._ff_impact({"impactName": "red-folder", "impactClass": "icon--ff-impact-red"}), "High")

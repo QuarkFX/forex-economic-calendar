@@ -42,7 +42,7 @@ This open-source repository serves as the core real-time macroeconomic data pipe
 - 🌐 **Dual Data Sources:** Scrapes and standardizes live feeds from **Forex Factory** and **Myfxbook**.
 - 🤖 **Zero Server Costs:** Autonomous execution every 15 minutes via GitHub Actions cron runners.
 - 🛡️ **Dual-Engine Anti-Bot & WAF Bypass:**
-  - 🏭 **Forex Factory:** TLS Safari 15.3 impersonation (`curl_cffi`) — ultra-fast sub-second execution on datacenter IPs without browser overhead.
+  - 🏭 **Forex Factory:** TLS Safari 15.3 impersonation (`curl_cffi`) first for sub-second fetches; when Cloudflare challenges the runner's datacenter IP, it automatically switches to the same **SeleniumBase UC + CDP Mode** browser engine.
   - 📖 **Myfxbook:** Advanced **SeleniumBase UC + CDP Mode** (`seleniumbase.io`) with automated Cloudflare Turnstile CAPTCHA solving inside virtual display (`xvfb`).
 - 🚀 **Global Edge CDN:** Instant worldwide distribution through jsDelivr with automatic cache invalidation.
 - 🕒 **UTC Normalized:** Strict ISO 8601 UTC timestamps with accurate handling for tentative and all-day events.
@@ -190,7 +190,7 @@ Cloudflare WAF serves interactive Turnstile challenges (`403 Attention Required!
 | Scraping Technique | Residential IP | Cloud Datacenter IP (CI/CD) | QuarkFX Engine Status |
 | :--- | :--- | :--- | :--- |
 | **Standard HTTP (requests / axios)** | ❌ Blocked (`403`) | ❌ Blocked (`403 Forbidden`) | Deprecated |
-| **TLS Impersonation (`curl_cffi`)** | ✅ 100% Passes | ❌ Blocked on Myfxbook (`403`) | Active for Forex Factory; Fallback for Myfxbook |
+| **TLS Impersonation (`curl_cffi`)** | ✅ 100% Passes | ❌ Blocked (`403 Just a moment...`) | First attempt for Forex Factory; Fallback for Myfxbook |
 | **Headless Chrome (Puppeteer / Playwright)** | ⚠️ Unstable | ❌ Blocked (`navigator.webdriver`) | Deprecated |
 | **SeleniumBase UC + CDP Mode** | ✅ 100% Passes | ✅ **100% Passes (Turnstile Solved)** | 🚀 **Active Production Engine** |
 
@@ -207,8 +207,8 @@ Cloudflare WAF serves interactive Turnstile challenges (`403 Attention Required!
                   ┌───────────────────────┴───────────────────────┐
                   ▼                                               ▼
          Forex Factory Scraper                           Myfxbook Scraper
-     (curl_cffi Safari Impersonation)             (SeleniumBase UC + CDP Mode)
-         [Sub-Second TLS Engine]                 [Automated Turnstile Bypass]
+  (curl_cffi, then UC + CDP on 403)              (SeleniumBase UC + CDP Mode)
+    [TLS Engine + Browser Fallback]              [Automated Turnstile Bypass]
                   │                                               │
                   └───────────────────────┬───────────────────────┘
                                           │
@@ -249,7 +249,7 @@ Cloudflare WAF serves interactive Turnstile challenges (`403 Attention Required!
 ├── 🖼️ icons/                         # Logo, Prop firms (FTMO, FundedNext, etc.) & platform badges
 ├── 📜 scripts/                       # Core Python engine & scraper modules
 │   ├── ⏱️ cron_runner.py            # Optional local continuous scheduler loop
-│   ├── 🏭 forex_factory_scraper.py  # Forex Factory parser with TLS Safari impersonation
+│   ├── 🏭 forex_factory_scraper.py  # Forex Factory parser (TLS impersonation + UC + CDP fallback)
 │   ├── 📖 myfxbook_scraper.py       # Myfxbook parser with SeleniumBase UC + CDP Mode
 │   ├── 🚀 scraper.py                # Master orchestrator & change detector
 │   └── 🖥️ server.py                 # Optional Flask REST API server with CORS
