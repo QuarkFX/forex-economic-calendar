@@ -1,6 +1,6 @@
 {
   "source_file": "myfxbook_thisweek.json",
-  "updated_at": "2026-12-07T15:58:08Z",
+  "updated_at": "2026-12-08T04:47:51Z",
   "count": 301,
   "events": [
     {
@@ -865,8 +865,8 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "108.36",
-      "actual": "",
+      "previous": "108.1",
+      "actual": "109.12",
       "actual_state": "neutral",
       "raw_date": "Monday, Dec 07, 2026"
     },
@@ -888,40 +888,6 @@
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
-      "id": "mfb_317947",
-      "title": "Inflation Rate MoM (Nov)",
-      "country": "USD",
-      "datetime": "2026-12-07T16:00:00Z",
-      "timestamp": 1796659200,
-      "date": "2026-12-07",
-      "time": "16:00",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "0.1%",
-      "consensus": "0.1%",
-      "previous": "0.58%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Monday, Dec 07, 2026"
-    },
-    {
-      "id": "mfb_317961",
-      "title": "Inflation Rate YoY (Nov)",
-      "country": "USD",
-      "datetime": "2026-12-07T16:00:00Z",
-      "timestamp": 1796659200,
-      "date": "2026-12-07",
-      "time": "16:00",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "3.9%",
-      "consensus": "3.9%",
-      "previous": "3.91%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Monday, Dec 07, 2026"
-    },
-    {
       "id": "mfb_318050",
       "title": "Consumer Inflation Expectations (Nov)",
       "country": "USD",
@@ -934,8 +900,8 @@
       "forecast": "3.9%",
       "consensus": "3.9%",
       "previous": "3.9%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "3.5%",
+      "actual_state": "worse",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -951,7 +917,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "4.37%",
-      "actual": "",
+      "actual": "4.39%",
       "actual_state": "neutral",
       "raw_date": "Monday, Dec 07, 2026"
     },
@@ -968,8 +934,8 @@
       "forecast": "4.209%",
       "consensus": "4.209%",
       "previous": "4.22%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "4.255%",
+      "actual_state": "worse",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -985,7 +951,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "4.627%",
-      "actual": "",
+      "actual": "4.819%",
       "actual_state": "neutral",
       "raw_date": "Monday, Dec 07, 2026"
     },
@@ -1001,9 +967,9 @@
       "impact": "Low",
       "forecast": "$14B",
       "consensus": "$14B",
-      "previous": "$27.84B",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "$26.09B",
+      "actual": "$6.15B",
+      "actual_state": "worse",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -1018,9 +984,9 @@
       "impact": "Low",
       "forecast": "-1.3%",
       "consensus": "-1.3%",
-      "previous": "6.4%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "5.3%",
+      "actual": "3.8%",
+      "actual_state": "better",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -1035,9 +1001,9 @@
       "impact": "Low",
       "forecast": "3.8%",
       "consensus": "3.8%",
-      "previous": "4.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "4.4%",
+      "actual": "3.6%",
+      "actual_state": "worse",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -1053,8 +1019,8 @@
       "forecast": "-2.1%",
       "consensus": "-2.1%",
       "previous": "-6.8%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-1.4%",
+      "actual_state": "better",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -1069,9 +1035,9 @@
       "impact": "Low",
       "forecast": "4.2%",
       "consensus": "4.2%",
-      "previous": "3.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "5%",
+      "actual": "4%",
+      "actual_state": "worse",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -1087,8 +1053,8 @@
       "forecast": "0.5%",
       "consensus": "0.5%",
       "previous": "-2.8%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "1.9%",
+      "actual_state": "better",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -1103,9 +1069,9 @@
       "impact": "Low",
       "forecast": "-0.3%",
       "consensus": "-0.3%",
-      "previous": "-0.3%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-0.4%",
+      "actual": "-0.2%",
+      "actual_state": "better",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -1120,9 +1086,9 @@
       "impact": "Low",
       "forecast": "2.4%",
       "consensus": "2.4%",
-      "previous": "2.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "2.5%",
+      "actual": "2.5%",
+      "actual_state": "better",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -1137,9 +1103,9 @@
       "impact": "Medium",
       "forecast": "0%",
       "consensus": "0%",
-      "previous": "1.4%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "2.2%",
+      "actual": "-0.8%",
+      "actual_state": "worse",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -1154,9 +1120,9 @@
       "impact": "Low",
       "forecast": "5.2%",
       "consensus": "5.2%",
-      "previous": "5.2%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "5.1%",
+      "actual": "5.1%",
+      "actual_state": "worse",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -1171,9 +1137,9 @@
       "impact": "Low",
       "forecast": "-0.6%",
       "consensus": "-0.6%",
-      "previous": "0.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "0.8%",
+      "actual": "-0.7%",
+      "actual_state": "worse",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -1188,9 +1154,9 @@
       "impact": "Medium",
       "forecast": "0%",
       "consensus": "0%",
-      "previous": "0.4%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "0.6%",
+      "actual": "-0.2%",
+      "actual_state": "worse",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -1206,8 +1172,8 @@
       "forecast": "¥2769B",
       "consensus": "¥2769B",
       "previous": "¥2372B",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "¥1903B",
+      "actual_state": "worse",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -1222,9 +1188,9 @@
       "impact": "Low",
       "forecast": "1.7%",
       "consensus": "1.7%",
-      "previous": "-0.4%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-0.3%",
+      "actual": "1.8%",
+      "actual_state": "better",
       "raw_date": "Monday, Dec 07, 2026"
     },
     {
@@ -1325,8 +1291,8 @@
       "forecast": "1.3%",
       "consensus": "1.3%",
       "previous": "1.1%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0.2%",
+      "actual_state": "worse",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
     {
@@ -1342,7 +1308,7 @@
       "forecast": "-1.1%",
       "consensus": "-1.1%",
       "previous": "3.3%",
-      "actual": "",
+      "actual": "-1.1%",
       "actual_state": "neutral",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
@@ -1359,7 +1325,7 @@
       "forecast": "5.1%",
       "consensus": "5.1%",
       "previous": "-2.6%",
-      "actual": "",
+      "actual": "5.1%",
       "actual_state": "neutral",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
@@ -1376,7 +1342,7 @@
       "forecast": "-2.5%",
       "consensus": "-2.5%",
       "previous": "-5%",
-      "actual": "",
+      "actual": "-2.5%",
       "actual_state": "neutral",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
@@ -1393,8 +1359,8 @@
       "forecast": "-14",
       "consensus": "-14",
       "previous": "-15",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-19",
+      "actual_state": "worse",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
     {
@@ -1410,7 +1376,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "3.5%",
-      "actual": "",
+      "actual": "3.535%",
       "actual_state": "neutral",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
@@ -1427,8 +1393,8 @@
       "forecast": "3.009%",
       "consensus": "3.009%",
       "previous": "3.053%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "3.135%",
+      "actual_state": "better",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
     {
@@ -1444,7 +1410,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "3.191%",
-      "actual": "",
+      "actual": "3.284%",
       "actual_state": "neutral",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
@@ -1452,68 +1418,68 @@
       "id": "mfb_318096",
       "title": "Balance of Trade (Nov)",
       "country": "CNY",
-      "datetime": "2026-12-08T03:00:00Z",
-      "timestamp": 1796698800,
+      "datetime": "2026-12-08T02:30:00Z",
+      "timestamp": 1796697000,
       "date": "2026-12-08",
-      "time": "03:00",
+      "time": "02:30",
       "timezone": "UTC",
       "impact": "High",
       "forecast": "$122B",
       "consensus": "$122B",
       "previous": "$105.28B",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "$117.54B",
+      "actual_state": "worse",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
     {
       "id": "mfb_318097",
       "title": "Imports YoY (Nov)",
       "country": "CNY",
-      "datetime": "2026-12-08T03:00:00Z",
-      "timestamp": 1796698800,
+      "datetime": "2026-12-08T02:30:00Z",
+      "timestamp": 1796697000,
       "date": "2026-12-08",
-      "time": "03:00",
+      "time": "02:30",
       "timezone": "UTC",
       "impact": "High",
       "forecast": "40%",
       "consensus": "40%",
       "previous": "41.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "41.8%",
+      "actual_state": "better",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
     {
       "id": "mfb_318098",
       "title": "Exports YoY (Nov)",
       "country": "CNY",
-      "datetime": "2026-12-08T03:00:00Z",
-      "timestamp": 1796698800,
+      "datetime": "2026-12-08T02:30:00Z",
+      "timestamp": 1796697000,
       "date": "2026-12-08",
-      "time": "03:00",
+      "time": "02:30",
       "timezone": "UTC",
       "impact": "High",
       "forecast": "30.5%",
       "consensus": "30.5%",
       "previous": "35.2%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "30.2%",
+      "actual_state": "worse",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
     {
       "id": "mfb_318099",
       "title": "Balance of Trade Yuan (Nov)",
       "country": "CNY",
-      "datetime": "2026-12-08T03:00:00Z",
-      "timestamp": 1796698800,
+      "datetime": "2026-12-08T02:30:00Z",
+      "timestamp": 1796697000,
       "date": "2026-12-08",
-      "time": "03:00",
+      "time": "02:30",
       "timezone": "UTC",
       "impact": "Low",
       "forecast": "CNY745B",
       "consensus": "CNY745B",
       "previous": "CNY712.78B",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "CNY791.03B",
+      "actual_state": "better",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
     {
@@ -1529,7 +1495,7 @@
       "forecast": "4.85%",
       "consensus": "4.85%",
       "previous": "4.85%",
-      "actual": "",
+      "actual": "4.85%",
       "actual_state": "neutral",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
@@ -1563,7 +1529,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "3.847%",
-      "actual": "",
+      "actual": "3.931%",
       "actual_state": "neutral",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
@@ -2124,6 +2090,40 @@
       "forecast": "",
       "consensus": "",
       "previous": "13",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Tuesday, Dec 08, 2026"
+    },
+    {
+      "id": "mfb_317947",
+      "title": "Inflation Rate MoM (Nov)",
+      "country": "USD",
+      "datetime": "2026-12-08T16:00:00Z",
+      "timestamp": 1796745600,
+      "date": "2026-12-08",
+      "time": "16:00",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "0.1%",
+      "consensus": "0.1%",
+      "previous": "0.58%",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Tuesday, Dec 08, 2026"
+    },
+    {
+      "id": "mfb_317961",
+      "title": "Inflation Rate YoY (Nov)",
+      "country": "USD",
+      "datetime": "2026-12-08T16:00:00Z",
+      "timestamp": 1796745600,
+      "date": "2026-12-08",
+      "time": "16:00",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "3.9%",
+      "consensus": "3.9%",
+      "previous": "3.91%",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Tuesday, Dec 08, 2026"
