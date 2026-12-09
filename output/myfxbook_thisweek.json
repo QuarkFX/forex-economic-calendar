@@ -1,7 +1,7 @@
 {
   "source_file": "myfxbook_thisweek.json",
-  "updated_at": "2026-12-08T16:08:04Z",
-  "count": 302,
+  "updated_at": "2026-12-09T01:50:51Z",
+  "count": 303,
   "events": [
     {
       "id": "mfb_317977",
@@ -2158,7 +2158,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "4.14%",
-      "actual": "",
+      "actual": "4.13%",
       "actual_state": "neutral",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
@@ -2192,7 +2192,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "5.02%",
-      "actual": "",
+      "actual": "4.977%",
       "actual_state": "neutral",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
@@ -2200,17 +2200,17 @@
       "id": "mfb_318160",
       "title": "API Crude Oil Stock Change (Dec/04)",
       "country": "USD",
-      "datetime": "2026-12-08T21:30:00Z",
-      "timestamp": 1796765400,
+      "datetime": "2026-12-08T22:00:00Z",
+      "timestamp": 1796767200,
       "date": "2026-12-08",
-      "time": "21:30",
+      "time": "22:00",
       "timezone": "UTC",
       "impact": "Medium",
       "forecast": "1.5M",
       "consensus": "1.5M",
       "previous": "-1.191M",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "2.231M",
+      "actual_state": "worse",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
     {
@@ -2226,8 +2226,8 @@
       "forecast": "28",
       "consensus": "28",
       "previous": "27",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "23",
+      "actual_state": "worse",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
     {
@@ -2243,8 +2243,8 @@
       "forecast": "1.7%",
       "consensus": "1.7%",
       "previous": "1.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "1.5%",
+      "actual_state": "worse",
       "raw_date": "Tuesday, Dec 08, 2026"
     },
     {
@@ -2277,7 +2277,7 @@
       "forecast": "3%",
       "consensus": "3%",
       "previous": "2.75%",
-      "actual": "",
+      "actual": "3%",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 09, 2026"
     },
@@ -2311,7 +2311,7 @@
       "forecast": "-0.2%",
       "consensus": "-0.2%",
       "previous": "0%",
-      "actual": "",
+      "actual": "-0.2%",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 09, 2026"
     },
@@ -2328,8 +2328,8 @@
       "forecast": "5.2%",
       "consensus": "5.2%",
       "previous": "5.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "5.3%",
+      "actual_state": "better",
       "raw_date": "Wednesday, Dec 09, 2026"
     },
     {
@@ -2345,7 +2345,7 @@
       "forecast": "0.6%",
       "consensus": "0.6%",
       "previous": "0.7%",
-      "actual": "",
+      "actual": "0.6%",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 09, 2026"
     },
@@ -2685,6 +2685,23 @@
       "forecast": "",
       "consensus": "",
       "previous": "3.57%",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Wednesday, Dec 09, 2026"
+    },
+    {
+      "id": "mfb_316688",
+      "title": "Average Weekly Earnings YoY (Q3)",
+      "country": "EUR",
+      "datetime": "2026-12-09T11:00:00Z",
+      "timestamp": 1796814000,
+      "date": "2026-12-09",
+      "time": "11:00",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "4.4%",
+      "consensus": "4.4%",
+      "previous": "3.9%",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 09, 2026"

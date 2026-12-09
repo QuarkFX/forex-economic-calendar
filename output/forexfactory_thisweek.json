@@ -1,6 +1,6 @@
 {
   "source_file": "forexfactory_thisweek.json",
-  "updated_at": "2026-12-08T16:07:43Z",
+  "updated_at": "2026-12-09T01:50:29Z",
   "count": 105,
   "events": [
     {
@@ -747,7 +747,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "5.02|2.5",
-      "actual": "",
+      "actual": "4.98|2.6",
       "actual_state": "neutral",
       "raw_date": "Tue Dec 8 6:01pm"
     },
@@ -781,8 +781,8 @@
       "forecast": "1.7%",
       "consensus": "1.7%",
       "previous": "1.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "1.5%",
+      "actual_state": "worse",
       "raw_date": "Tue Dec 8 11:50pm"
     },
     {
@@ -798,7 +798,7 @@
       "forecast": "3.00%",
       "consensus": "3.00%",
       "previous": "2.75%",
-      "actual": "",
+      "actual": "3.00%",
       "actual_state": "neutral",
       "raw_date": "Wed Dec 9 1:00am"
     },
@@ -849,7 +849,7 @@
       "forecast": "0.6%",
       "consensus": "0.6%",
       "previous": "0.7%",
-      "actual": "",
+      "actual": "0.6%",
       "actual_state": "neutral",
       "raw_date": "Wed Dec 9 1:30am"
     },
@@ -866,7 +866,7 @@
       "forecast": "5.2%",
       "consensus": "5.2%",
       "previous": "5.7%",
-      "actual": "",
+      "actual": "5.3%",
       "actual_state": "neutral",
       "raw_date": "Wed Dec 9 1:30am"
     },
@@ -1050,8 +1050,8 @@
       "time": "15:30",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "",
-      "consensus": "",
+      "forecast": "1.5M",
+      "consensus": "1.5M",
       "previous": "3.3M",
       "actual": "",
       "actual_state": "neutral",
@@ -1424,8 +1424,8 @@
       "time": "15:30",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "",
-      "consensus": "",
+      "forecast": "-27B",
+      "consensus": "-27B",
       "previous": "-24B",
       "actual": "",
       "actual_state": "neutral",
