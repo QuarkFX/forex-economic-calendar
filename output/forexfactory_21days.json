@@ -1,6 +1,6 @@
 {
   "source_file": "forexfactory_21days.json",
-  "updated_at": "2026-12-09T01:50:38Z",
+  "updated_at": "2026-12-09T13:59:42Z",
   "count": 339,
   "events": [
     {
@@ -2702,7 +2702,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "42.5%",
-      "actual": "",
+      "actual": "46.2%",
       "actual_state": "neutral",
       "raw_date": "Wed Dec 9 6:00am"
     },
@@ -2718,9 +2718,9 @@
       "impact": "Low",
       "forecast": "16.7B",
       "consensus": "16.7B",
-      "previous": "15.6B",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "15.4B",
+      "actual": "11.9B",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 9 7:00am"
     },
     {
