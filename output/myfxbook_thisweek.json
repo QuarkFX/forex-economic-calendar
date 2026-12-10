@@ -1,7 +1,7 @@
 {
   "source_file": "myfxbook_thisweek.json",
-  "updated_at": "2026-12-10T04:57:04Z",
-  "count": 304,
+  "updated_at": "2026-12-10T20:30:32Z",
+  "count": 301,
   "events": [
     {
       "id": "mfb_317977",
@@ -3466,9 +3466,9 @@
       "impact": "Low",
       "forecast": "0.5%",
       "consensus": "0.5%",
-      "previous": "0.2%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "0.4%",
+      "actual": "1.1%",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3483,9 +3483,9 @@
       "impact": "Low",
       "forecast": "-€320M",
       "consensus": "-€320M",
-      "previous": "-€269M",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-€262M",
+      "actual": "-€323M",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3500,8 +3500,25 @@
       "impact": "Low",
       "forecast": "4%",
       "consensus": "4%",
-      "previous": "4.5%",
-      "actual": "",
+      "previous": "4%",
+      "actual": "1.7%",
+      "actual_state": "worse",
+      "raw_date": "Thursday, Dec 10, 2026"
+    },
+    {
+      "id": "mfb_318467",
+      "title": "Vehicle Sales YoY (Nov)",
+      "country": "CNY",
+      "datetime": "2026-12-10T06:30:00Z",
+      "timestamp": 1796884200,
+      "date": "2026-12-10",
+      "time": "06:30",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "",
+      "consensus": "",
+      "previous": "-9.2%",
+      "actual": "-9.9%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -3517,9 +3534,9 @@
       "impact": "Low",
       "forecast": "-€0.9B",
       "consensus": "-€0.9B",
-      "previous": "-€1.19B",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-€1.01B",
+      "actual": "-€1.22B",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3535,7 +3552,7 @@
       "forecast": "-0.6%",
       "consensus": "-0.6%",
       "previous": "-0.1%",
-      "actual": "",
+      "actual": "-0.6%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -3552,7 +3569,7 @@
       "forecast": "2.7%",
       "consensus": "2.7%",
       "previous": "2.8%",
-      "actual": "",
+      "actual": "2.7%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -3569,7 +3586,7 @@
       "forecast": "2.6%",
       "consensus": "2.6%",
       "previous": "2.8%",
-      "actual": "",
+      "actual": "2.6%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -3586,7 +3603,7 @@
       "forecast": "-0.5%",
       "consensus": "-0.5%",
       "previous": "-0.1%",
-      "actual": "",
+      "actual": "-0.5%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -3602,9 +3619,9 @@
       "impact": "Low",
       "forecast": "-€0.8B",
       "consensus": "-€0.8B",
-      "previous": "-€0.71B",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-€0.706B",
+      "actual": "-€0.514B",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3619,9 +3636,9 @@
       "impact": "Low",
       "forecast": "0.3%",
       "consensus": "0.3%",
-      "previous": "0.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "2.7%",
+      "actual": "2.4%",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3637,8 +3654,8 @@
       "forecast": "-0.1%",
       "consensus": "-0.1%",
       "previous": "-1.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-3.4%",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3654,7 +3671,7 @@
       "forecast": "0%",
       "consensus": "0%",
       "previous": "0%",
-      "actual": "",
+      "actual": "0%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -3687,9 +3704,9 @@
       "impact": "Low",
       "forecast": "1.7%",
       "consensus": "1.7%",
-      "previous": "2.1%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "2.3%",
+      "actual": "8.3%",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3705,7 +3722,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "1.822%",
-      "actual": "",
+      "actual": "1.966%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -3722,7 +3739,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "3.313%",
-      "actual": "",
+      "actual": "3.091%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -3739,41 +3756,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "4.286%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Thursday, Dec 10, 2026"
-    },
-    {
-      "id": "mfb_313844",
-      "title": "Consumer Confidence (Sep)",
-      "country": "EUR",
-      "datetime": "2026-12-10T10:00:00Z",
-      "timestamp": 1796896800,
-      "date": "2026-12-10",
-      "time": "10:00",
-      "timezone": "UTC",
-      "impact": "Medium",
-      "forecast": "83.4",
-      "consensus": "83.4",
-      "previous": "84.1",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Thursday, Dec 10, 2026"
-    },
-    {
-      "id": "mfb_316682",
-      "title": "Consumer Confidence (Oct)",
-      "country": "EUR",
-      "datetime": "2026-12-10T10:00:00Z",
-      "timestamp": 1796896800,
-      "date": "2026-12-10",
-      "time": "10:00",
-      "timezone": "UTC",
-      "impact": "Medium",
-      "forecast": "82",
-      "consensus": "82",
-      "previous": "",
-      "actual": "",
+      "actual": "4.288%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -3789,9 +3772,9 @@
       "impact": "Low",
       "forecast": "-€600M",
       "consensus": "-€600M",
-      "previous": "-€550.3M",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-€551.5M",
+      "actual": "-€855.5M",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3807,8 +3790,8 @@
       "forecast": "0.3%",
       "consensus": "0.3%",
       "previous": "0.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-1.6%",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3824,25 +3807,8 @@
       "forecast": "-€380M",
       "consensus": "-€380M",
       "previous": "-€432M",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Thursday, Dec 10, 2026"
-    },
-    {
-      "id": "mfb_318335",
-      "title": "Consumer Confidence (Nov)",
-      "country": "EUR",
-      "datetime": "2026-12-10T10:00:00Z",
-      "timestamp": 1796896800,
-      "date": "2026-12-10",
-      "time": "10:00",
-      "timezone": "UTC",
-      "impact": "Medium",
-      "forecast": "81.1",
-      "consensus": "81.1",
-      "previous": "",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-€433M",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3858,7 +3824,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "4.945%",
-      "actual": "",
+      "actual": "4.852%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -3875,7 +3841,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "3.207%",
-      "actual": "",
+      "actual": "3.192%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -3892,8 +3858,8 @@
       "forecast": "-0.5%",
       "consensus": "-0.5%",
       "previous": "0.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-0.3%",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3909,8 +3875,8 @@
       "forecast": "4%",
       "consensus": "4%",
       "previous": "4.3%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "4.2%",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3926,8 +3892,8 @@
       "forecast": "-0.5%",
       "consensus": "-0.5%",
       "previous": "0.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-0.3%",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3943,8 +3909,8 @@
       "forecast": "4%",
       "consensus": "4%",
       "previous": "4.2%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "4.1%",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3960,8 +3926,8 @@
       "forecast": "-€320M",
       "consensus": "-€320M",
       "previous": "-€369.8M",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-€351.3M",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3974,11 +3940,11 @@
       "time": "11:00",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "3.4",
-      "consensus": "3.4",
-      "previous": "3.4",
-      "actual": "",
-      "actual_state": "neutral",
+      "forecast": "3.4%",
+      "consensus": "3.4%",
+      "previous": "3.4%",
+      "actual": "3%",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -3993,9 +3959,9 @@
       "impact": "Low",
       "forecast": "-€3400M",
       "consensus": "-€3400M",
-      "previous": "-€3209M",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-€3281M",
+      "actual": "-€3697M",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -4010,9 +3976,9 @@
       "impact": "High",
       "forecast": "1720K",
       "consensus": "1720K",
-      "previous": "1730K",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "1712K",
+      "actual": "1661K",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -4028,8 +3994,8 @@
       "forecast": "191K",
       "consensus": "191K",
       "previous": "181K",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "193K",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -4045,8 +4011,8 @@
       "forecast": "191K",
       "consensus": "191K",
       "previous": "194K",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "191.75K",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -4062,7 +4028,7 @@
       "forecast": "-0.1%",
       "consensus": "-0.1%",
       "previous": "0.4%",
-      "actual": "",
+      "actual": "-0.1%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -4076,11 +4042,11 @@
       "time": "13:30",
       "timezone": "UTC",
       "impact": "High",
-      "forecast": "335.89",
-      "consensus": "335.89",
+      "forecast": "335.95",
+      "consensus": "335.95",
       "previous": "337.51",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "336.04",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -4095,8 +4061,8 @@
       "impact": "High",
       "forecast": "2.9",
       "consensus": "2.9",
-      "previous": "",
-      "actual": "",
+      "previous": "2.6",
+      "actual": "2.9",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -4113,8 +4079,8 @@
       "forecast": "337.8",
       "consensus": "337.8",
       "previous": "337.476",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "337.196",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -4129,8 +4095,8 @@
       "impact": "High",
       "forecast": "3.7",
       "consensus": "3.7",
-      "previous": "",
-      "actual": "",
+      "previous": "3.7",
+      "actual": "3.7",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -4147,7 +4113,7 @@
       "forecast": "0.2%",
       "consensus": "0.2%",
       "previous": "0.3%",
-      "actual": "",
+      "actual": "0.2%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -4164,8 +4130,8 @@
       "forecast": "0.1%",
       "consensus": "0.1%",
       "previous": "0%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0.3%",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -4181,8 +4147,8 @@
       "forecast": "340.6",
       "consensus": "340.6",
       "previous": "339.9",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "340.73",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -4215,8 +4181,8 @@
       "forecast": "6.7%",
       "consensus": "6.7%",
       "previous": "7.1%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "5.9%",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -4232,8 +4198,8 @@
       "forecast": "-29B",
       "consensus": "-29B",
       "previous": "-24B",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-23B",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -4249,7 +4215,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "0.3%",
-      "actual": "",
+      "actual": "0.3%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -4266,7 +4232,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "4.16%",
-      "actual": "",
+      "actual": "4.2%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -4283,7 +4249,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "4.1%",
-      "actual": "",
+      "actual": "4.105%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -4317,7 +4283,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "3.729%",
-      "actual": "",
+      "actual": "3.623%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -4333,8 +4299,8 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "7.21",
-      "actual": "",
+      "previous": "7.21%",
+      "actual": "7.23%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -4350,8 +4316,8 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "6.5",
-      "actual": "",
+      "previous": "6.5%",
+      "actual": "6.51%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -4368,7 +4334,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "5.441%",
-      "actual": "",
+      "actual": "5.3%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 10, 2026"
     },
@@ -4385,8 +4351,8 @@
       "forecast": "-$257.5B",
       "consensus": "-$257.5B",
       "previous": "-$404B",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-$183B",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 10, 2026"
     },
     {
@@ -4657,23 +4623,6 @@
       "forecast": "-£8.4B",
       "consensus": "-£8.4B",
       "previous": "-£8.99B",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Friday, Dec 11, 2026"
-    },
-    {
-      "id": "mfb_318467",
-      "title": "Vehicle Sales YoY (Nov)",
-      "country": "CNY",
-      "datetime": "2026-12-11T07:00:00Z",
-      "timestamp": 1796972400,
-      "date": "2026-12-11",
-      "time": "07:00",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "",
-      "consensus": "",
-      "previous": "-9.2%",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Friday, Dec 11, 2026"

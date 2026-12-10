@@ -1,6 +1,6 @@
 {
   "source_file": "forexfactory_thisweek.json",
-  "updated_at": "2026-12-10T04:56:43Z",
+  "updated_at": "2026-12-10T20:30:10Z",
   "count": 105,
   "events": [
     {
@@ -1240,7 +1240,7 @@
       "forecast": "-0.5%",
       "consensus": "-0.5%",
       "previous": "-0.5%",
-      "actual": "",
+      "actual": "-0.5%",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 10 7:00am"
     },
@@ -1274,7 +1274,7 @@
       "forecast": "0.00%",
       "consensus": "0.00%",
       "previous": "0.00%",
-      "actual": "",
+      "actual": "0.00%",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 10 8:30am"
     },
@@ -1296,40 +1296,6 @@
       "raw_date": "Thu Dec 10 9:00am"
     },
     {
-      "id": "ff_150160",
-      "title": "M2 Money Supply y/y",
-      "country": "CNY",
-      "datetime": "2026-12-10T09:03:00Z",
-      "timestamp": 1796893380,
-      "date": "2026-12-10",
-      "time": "Tentative",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "7.1%",
-      "consensus": "7.1%",
-      "previous": "7.1%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Thu Dec 10 Tentative"
-    },
-    {
-      "id": "ff_150159",
-      "title": "New Loans",
-      "country": "CNY",
-      "datetime": "2026-12-10T09:03:00Z",
-      "timestamp": 1796893380,
-      "date": "2026-12-10",
-      "time": "Tentative",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "220B",
-      "consensus": "220B",
-      "previous": "-100B",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Thu Dec 10 Tentative"
-    },
-    {
       "id": "ff_148341",
       "title": "CPI m/m",
       "country": "USD",
@@ -1342,7 +1308,7 @@
       "forecast": "-0.1%",
       "consensus": "-0.1%",
       "previous": "0.4%",
-      "actual": "",
+      "actual": "-0.1%",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 10 1:30pm"
     },
@@ -1359,7 +1325,7 @@
       "forecast": "3.7%",
       "consensus": "3.7%",
       "previous": "3.7%",
-      "actual": "",
+      "actual": "3.7%",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 10 1:30pm"
     },
@@ -1376,7 +1342,7 @@
       "forecast": "0.2%",
       "consensus": "0.2%",
       "previous": "0.3%",
-      "actual": "",
+      "actual": "0.2%",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 10 1:30pm"
     },
@@ -1393,7 +1359,7 @@
       "forecast": "2.9%",
       "consensus": "2.9%",
       "previous": "2.6%",
-      "actual": "",
+      "actual": "2.9%",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 10 1:30pm"
     },
@@ -1410,7 +1376,7 @@
       "forecast": "192K",
       "consensus": "192K",
       "previous": "181K",
-      "actual": "",
+      "actual": "193K",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 10 1:30pm"
     },
@@ -1427,8 +1393,8 @@
       "forecast": "-27B",
       "consensus": "-27B",
       "previous": "-24B",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-23B",
+      "actual_state": "worse",
       "raw_date": "Thu Dec 10 3:30pm"
     },
     {
@@ -1444,7 +1410,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "5.44|2.4",
-      "actual": "",
+      "actual": "5.30|2.6",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 10 6:01pm"
     },
@@ -1452,18 +1418,18 @@
       "id": "ff_146809",
       "title": "Federal Budget Balance",
       "country": "USD",
-      "datetime": "2026-12-10T19:00:00Z",
-      "timestamp": 1796929200,
+      "datetime": "2026-12-10T18:58:00Z",
+      "timestamp": 1796929080,
       "date": "2026-12-10",
-      "time": "19:00",
+      "time": "18:58",
       "timezone": "UTC",
       "impact": "Low",
       "forecast": "-264.7B",
       "consensus": "-264.7B",
       "previous": "-404.1B",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Thu Dec 10 7:00pm"
+      "actual": "-182.6B",
+      "actual_state": "better",
+      "raw_date": "Thu Dec 10 6:58pm"
     },
     {
       "id": "ff_149350",
@@ -1651,6 +1617,40 @@
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Fri Dec 11 9:00am"
+    },
+    {
+      "id": "ff_150160",
+      "title": "M2 Money Supply y/y",
+      "country": "CNY",
+      "datetime": "2026-12-11T09:03:00Z",
+      "timestamp": 1796979780,
+      "date": "2026-12-11",
+      "time": "Tentative",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "7.1%",
+      "consensus": "7.1%",
+      "previous": "7.1%",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Fri Dec 11 Tentative"
+    },
+    {
+      "id": "ff_150159",
+      "title": "New Loans",
+      "country": "CNY",
+      "datetime": "2026-12-11T09:03:00Z",
+      "timestamp": 1796979780,
+      "date": "2026-12-11",
+      "time": "Tentative",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "220B",
+      "consensus": "220B",
+      "previous": "-100B",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Fri Dec 11 Tentative"
     },
     {
       "id": "ff_150693",
