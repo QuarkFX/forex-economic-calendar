@@ -1,7 +1,7 @@
 {
   "source_file": "forexfactory_21days.json",
-  "updated_at": "2026-12-10T20:30:19Z",
-  "count": 340,
+  "updated_at": "2026-12-11T10:32:45Z",
+  "count": 339,
   "events": [
     {
       "id": "ff_149590",
@@ -3245,7 +3245,24 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "54.9",
+      "previous": "54.7",
+      "actual": "54.1",
+      "actual_state": "neutral",
+      "raw_date": "Thu Dec 10 9:30pm"
+    },
+    {
+      "id": "ff_148521",
+      "title": "Mid-Year Economic and Fiscal Outlook",
+      "country": "AUD",
+      "datetime": "2026-12-10T21:30:00Z",
+      "timestamp": 1796938200,
+      "date": "2026-12-10",
+      "time": "21:30",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "",
+      "consensus": "",
+      "previous": "",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 10 9:30pm"
@@ -3268,23 +3285,6 @@
       "raw_date": "Fri Dec 11 All Day"
     },
     {
-      "id": "ff_148521",
-      "title": "Mid-Year Economic and Fiscal Outlook",
-      "country": "AUD",
-      "datetime": "2026-12-11T00:03:00Z",
-      "timestamp": 1796947380,
-      "date": "2026-12-11",
-      "time": "Tentative",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "",
-      "consensus": "",
-      "previous": "",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Fri Dec 11 Tentative"
-    },
-    {
       "id": "ff_151580",
       "title": "Construction Output m/m",
       "country": "GBP",
@@ -3297,8 +3297,8 @@
       "forecast": "-0.3%",
       "consensus": "-0.3%",
       "previous": "0.8%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0.7%",
+      "actual_state": "better",
       "raw_date": "Fri Dec 11 7:00am"
     },
     {
@@ -3314,8 +3314,8 @@
       "forecast": "0.1%",
       "consensus": "0.1%",
       "previous": "0.2%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0.0%",
+      "actual_state": "worse",
       "raw_date": "Fri Dec 11 7:00am"
     },
     {
@@ -3331,8 +3331,8 @@
       "forecast": "-21.0B",
       "consensus": "-21.0B",
       "previous": "-22.3B",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-22.4B",
+      "actual_state": "worse",
       "raw_date": "Fri Dec 11 7:00am"
     },
     {
@@ -3348,7 +3348,7 @@
       "forecast": "0.6%",
       "consensus": "0.6%",
       "previous": "0.9%",
-      "actual": "",
+      "actual": "0.6%",
       "actual_state": "neutral",
       "raw_date": "Fri Dec 11 7:00am"
     },
@@ -3365,8 +3365,8 @@
       "forecast": "-0.1%",
       "consensus": "-0.1%",
       "previous": "0.3%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0.3%",
+      "actual_state": "better",
       "raw_date": "Fri Dec 11 7:00am"
     },
     {
@@ -3382,8 +3382,8 @@
       "forecast": "0.0%",
       "consensus": "0.0%",
       "previous": "0.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-0.4%",
+      "actual_state": "worse",
       "raw_date": "Fri Dec 11 7:00am"
     },
     {
@@ -3399,7 +3399,7 @@
       "forecast": "-0.7%",
       "consensus": "-0.7%",
       "previous": "-0.7%",
-      "actual": "",
+      "actual": "-0.7%",
       "actual_state": "neutral",
       "raw_date": "Fri Dec 11 7:45am"
     },
@@ -3416,43 +3416,9 @@
       "forecast": "-0.2%",
       "consensus": "-0.2%",
       "previous": "1.2%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0.2%",
+      "actual_state": "better",
       "raw_date": "Fri Dec 11 9:00am"
-    },
-    {
-      "id": "ff_150160",
-      "title": "M2 Money Supply y/y",
-      "country": "CNY",
-      "datetime": "2026-12-11T09:03:00Z",
-      "timestamp": 1796979780,
-      "date": "2026-12-11",
-      "time": "Tentative",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "7.1%",
-      "consensus": "7.1%",
-      "previous": "7.1%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Fri Dec 11 Tentative"
-    },
-    {
-      "id": "ff_150159",
-      "title": "New Loans",
-      "country": "CNY",
-      "datetime": "2026-12-11T09:03:00Z",
-      "timestamp": 1796979780,
-      "date": "2026-12-11",
-      "time": "Tentative",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "220B",
-      "consensus": "220B",
-      "previous": "-100B",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Fri Dec 11 Tentative"
     },
     {
       "id": "ff_150693",
@@ -3467,7 +3433,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "3.2%",
-      "actual": "",
+      "actual": "3.5%",
       "actual_state": "neutral",
       "raw_date": "Fri Dec 11 9:30am"
     },
@@ -3483,9 +3449,9 @@
       "impact": "Low",
       "forecast": "5.6%",
       "consensus": "5.6%",
-      "previous": "5.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "5.8%",
+      "actual": "6.3%",
+      "actual_state": "worse",
       "raw_date": "Fri Dec 11 10:00am"
     },
     {
@@ -3659,23 +3625,6 @@
       "raw_date": "Mon Dec 14 Day 1"
     },
     {
-      "id": "ff_151219",
-      "title": "German WPI m/m",
-      "country": "EUR",
-      "datetime": "2026-12-14T00:00:00Z",
-      "timestamp": 1797206400,
-      "date": "2026-12-14",
-      "time": "14th-15th",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "",
-      "consensus": "",
-      "previous": "",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Mon Dec 14 14th-15th"
-    },
-    {
       "id": "ff_150784",
       "title": "Rightmove HPI m/m",
       "country": "GBP",
@@ -3727,18 +3676,35 @@
       "raw_date": "Mon Dec 14 8:00am"
     },
     {
-      "id": "ff_150472",
-      "title": "German Buba Monthly Report",
-      "country": "EUR",
-      "datetime": "2026-12-14T11:00:00Z",
-      "timestamp": 1797246000,
+      "id": "ff_150160",
+      "title": "M2 Money Supply y/y",
+      "country": "CNY",
+      "datetime": "2026-12-14T09:03:00Z",
+      "timestamp": 1797238980,
       "date": "2026-12-14",
       "time": "Tentative",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "",
-      "consensus": "",
-      "previous": "",
+      "forecast": "7.1%",
+      "consensus": "7.1%",
+      "previous": "7.1%",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Mon Dec 14 Tentative"
+    },
+    {
+      "id": "ff_150159",
+      "title": "New Loans",
+      "country": "CNY",
+      "datetime": "2026-12-14T09:03:00Z",
+      "timestamp": 1797238980,
+      "date": "2026-12-14",
+      "time": "Tentative",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "220B",
+      "consensus": "220B",
+      "previous": "-100B",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Mon Dec 14 Tentative"
@@ -3790,6 +3756,23 @@
       "forecast": "",
       "consensus": "",
       "previous": "0.4%",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Mon Dec 14 1:30pm"
+    },
+    {
+      "id": "ff_157898",
+      "title": "FOMC Member Musalem Speaks",
+      "country": "USD",
+      "datetime": "2026-12-14T13:30:00Z",
+      "timestamp": 1797255000,
+      "date": "2026-12-14",
+      "time": "13:30",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "",
+      "consensus": "",
+      "previous": "",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Mon Dec 14 1:30pm"
@@ -3861,6 +3844,23 @@
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Mon Dec 14 2:30pm"
+    },
+    {
+      "id": "ff_157895",
+      "title": "RBA Assist Gov Kent Speaks",
+      "country": "AUD",
+      "datetime": "2026-12-14T22:30:00Z",
+      "timestamp": 1797287400,
+      "date": "2026-12-14",
+      "time": "22:30",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "",
+      "consensus": "",
+      "previous": "",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Mon Dec 14 10:30pm"
     },
     {
       "id": "ff_148117",
@@ -4028,6 +4028,23 @@
       "forecast": "",
       "consensus": "",
       "previous": "33.2K",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Tue Dec 15 7:00am"
+    },
+    {
+      "id": "ff_151219",
+      "title": "German WPI m/m",
+      "country": "EUR",
+      "datetime": "2026-12-15T07:00:00Z",
+      "timestamp": 1797318000,
+      "date": "2026-12-15",
+      "time": "07:00",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "",
+      "consensus": "",
+      "previous": "0.4%",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Tue Dec 15 7:00am"
@@ -4254,23 +4271,6 @@
       "raw_date": "Tue Dec 15 Tentative"
     },
     {
-      "id": "ff_157893",
-      "title": "BOC Gov Macklem Speaks",
-      "country": "CAD",
-      "datetime": "2026-12-15T17:25:00Z",
-      "timestamp": 1797355500,
-      "date": "2026-12-15",
-      "time": "Tentative",
-      "timezone": "UTC",
-      "impact": "Medium",
-      "forecast": "",
-      "consensus": "",
-      "previous": "",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Tue Dec 15 Tentative"
-    },
-    {
       "id": "ff_157892",
       "title": "FOMC Member Williams Speaks",
       "country": "USD",
@@ -4286,6 +4286,23 @@
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Tue Dec 15 6:15pm"
+    },
+    {
+      "id": "ff_157893",
+      "title": "BOC Gov Macklem Speaks",
+      "country": "CAD",
+      "datetime": "2026-12-15T19:20:00Z",
+      "timestamp": 1797362400,
+      "date": "2026-12-15",
+      "time": "19:20",
+      "timezone": "UTC",
+      "impact": "Medium",
+      "forecast": "",
+      "consensus": "",
+      "previous": "",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Tue Dec 15 7:20pm"
     },
     {
       "id": "ff_148880",
@@ -4558,23 +4575,6 @@
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Wed Dec 16 7:00am"
-    },
-    {
-      "id": "ff_147287",
-      "title": "SECO Economic Forecasts",
-      "country": "CHF",
-      "datetime": "2026-12-16T08:00:00Z",
-      "timestamp": 1797408000,
-      "date": "2026-12-16",
-      "time": "08:00",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "",
-      "consensus": "",
-      "previous": "",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Wed Dec 16 8:00am"
     },
     {
       "id": "ff_147687",
@@ -5019,6 +5019,23 @@
       "raw_date": "Thu Dec 17 12:30am"
     },
     {
+      "id": "ff_147287",
+      "title": "SECO Economic Forecasts",
+      "country": "CHF",
+      "datetime": "2026-12-17T08:00:00Z",
+      "timestamp": 1797494400,
+      "date": "2026-12-17",
+      "time": "08:00",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "",
+      "consensus": "",
+      "previous": "",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Thu Dec 17 8:00am"
+    },
+    {
       "id": "ff_150435",
       "title": "German ifo Business Climate",
       "country": "EUR",
@@ -5370,7 +5387,7 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "",
+      "previous": "-23B",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 17 3:30pm"
@@ -5620,7 +5637,7 @@
       "datetime": "2026-12-18T11:00:00Z",
       "timestamp": 1797591600,
       "date": "2026-12-18",
-      "time": "Tentative",
+      "time": "11:00",
       "timezone": "UTC",
       "impact": "Low",
       "forecast": "",
@@ -5628,7 +5645,7 @@
       "previous": "9",
       "actual": "",
       "actual_state": "neutral",
-      "raw_date": "Fri Dec 18 Tentative"
+      "raw_date": "Fri Dec 18 11:00am"
     },
     {
       "id": "ff_149221",
@@ -5748,40 +5765,6 @@
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Fri Dec 18 3:00pm"
-    },
-    {
-      "id": "ff_148793",
-      "title": "Fed Monetary Policy Report",
-      "country": "USD",
-      "datetime": "2026-12-18T16:00:00Z",
-      "timestamp": 1797609600,
-      "date": "2026-12-18",
-      "time": "Tentative",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "",
-      "consensus": "",
-      "previous": "",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Fri Dec 18 Tentative"
-    },
-    {
-      "id": "ff_148787",
-      "title": "Treasury Currency Report",
-      "country": "USD",
-      "datetime": "2026-12-18T21:00:00Z",
-      "timestamp": 1797627600,
-      "date": "2026-12-18",
-      "time": "Tentative",
-      "timezone": "UTC",
-      "impact": "Medium",
-      "forecast": "",
-      "consensus": "",
-      "previous": "",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Fri Dec 18 Tentative"
     }
   ]
 }
