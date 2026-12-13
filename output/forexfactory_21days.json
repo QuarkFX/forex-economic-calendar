@@ -1,6 +1,6 @@
 {
   "source_file": "forexfactory_21days.json",
-  "updated_at": "2026-12-13T07:52:58Z",
+  "updated_at": "2026-12-13T23:22:54Z",
   "count": 286,
   "events": [
     {
@@ -1766,8 +1766,8 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "51.7",
-      "actual": "",
+      "previous": "51.6",
+      "actual": "51.0",
       "actual_state": "neutral",
       "raw_date": "Sun Dec 13 9:30pm"
     },

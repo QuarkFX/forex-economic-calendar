@@ -1,6 +1,6 @@
 {
   "source_file": "myfxbook_21days.json",
-  "updated_at": "2026-12-13T07:53:23Z",
+  "updated_at": "2026-12-13T23:23:20Z",
   "count": 837,
   "events": [
     {
@@ -5081,9 +5081,9 @@
       "impact": "Low",
       "forecast": "52.9",
       "consensus": "52.9",
-      "previous": "53.4",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "53.2",
+      "actual": "52.4",
+      "actual_state": "worse",
       "raw_date": "Sunday, Dec 13, 2026"
     },
     {
@@ -5098,9 +5098,9 @@
       "impact": "Low",
       "forecast": "51.5",
       "consensus": "51.5",
-      "previous": "51.7",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "51.6",
+      "actual": "51",
+      "actual_state": "worse",
       "raw_date": "Sunday, Dec 13, 2026"
     },
     {
@@ -5116,8 +5116,8 @@
       "forecast": "0.5%",
       "consensus": "0.5%",
       "previous": "-0.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-0.5%",
+      "actual_state": "worse",
       "raw_date": "Sunday, Dec 13, 2026"
     },
     {
@@ -5133,8 +5133,8 @@
       "forecast": "-0.9%",
       "consensus": "-0.9%",
       "previous": "0.3%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-3.3%",
+      "actual_state": "worse",
       "raw_date": "Sunday, Dec 13, 2026"
     },
     {
