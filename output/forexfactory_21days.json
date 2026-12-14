@@ -1,6 +1,6 @@
 {
   "source_file": "forexfactory_21days.json",
-  "updated_at": "2026-12-13T23:22:54Z",
+  "updated_at": "2026-12-14T10:54:49Z",
   "count": 286,
   "events": [
     {
@@ -1784,8 +1784,8 @@
       "forecast": "26",
       "consensus": "26",
       "previous": "24",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "27",
+      "actual_state": "better",
       "raw_date": "Sun Dec 13 11:50pm"
     },
     {
@@ -1801,8 +1801,8 @@
       "forecast": "35",
       "consensus": "35",
       "previous": "35",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "36",
+      "actual_state": "better",
       "raw_date": "Sun Dec 13 11:50pm"
     },
     {
@@ -1835,7 +1835,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "-1.8%",
-      "actual": "",
+      "actual": "-2.9%",
       "actual_state": "neutral",
       "raw_date": "Mon Dec 14 12:01am"
     },
@@ -1852,8 +1852,8 @@
       "forecast": "-1.6%",
       "consensus": "-1.6%",
       "previous": "-1.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-1.4%",
+      "actual_state": "better",
       "raw_date": "Mon Dec 14 4:30am"
     },
     {
@@ -1869,43 +1869,43 @@
       "forecast": "-40",
       "consensus": "-40",
       "previous": "-45",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-36",
+      "actual_state": "better",
       "raw_date": "Mon Dec 14 8:00am"
     },
     {
       "id": "ff_150160",
       "title": "M2 Money Supply y/y",
       "country": "CNY",
-      "datetime": "2026-12-14T09:03:00Z",
-      "timestamp": 1797238980,
+      "datetime": "2026-12-14T09:02:00Z",
+      "timestamp": 1797238920,
       "date": "2026-12-14",
-      "time": "Tentative",
+      "time": "09:02",
       "timezone": "UTC",
       "impact": "Low",
       "forecast": "7.1%",
       "consensus": "7.1%",
       "previous": "7.1%",
-      "actual": "",
+      "actual": "7.1%",
       "actual_state": "neutral",
-      "raw_date": "Mon Dec 14 Tentative"
+      "raw_date": "Mon Dec 14 9:02am"
     },
     {
       "id": "ff_150159",
       "title": "New Loans",
       "country": "CNY",
-      "datetime": "2026-12-14T09:03:00Z",
-      "timestamp": 1797238980,
+      "datetime": "2026-12-14T09:02:00Z",
+      "timestamp": 1797238920,
       "date": "2026-12-14",
-      "time": "Tentative",
+      "time": "09:02",
       "timezone": "UTC",
       "impact": "Low",
       "forecast": "220B",
       "consensus": "220B",
       "previous": "-100B",
-      "actual": "",
+      "actual": "220B",
       "actual_state": "neutral",
-      "raw_date": "Mon Dec 14 Tentative"
+      "raw_date": "Mon Dec 14 9:02am"
     },
     {
       "id": "ff_149181",
