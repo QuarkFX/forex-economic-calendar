@@ -1,6 +1,6 @@
 {
   "source_file": "forexfactory_21days.json",
-  "updated_at": "2026-12-16T03:42:33Z",
+  "updated_at": "2026-12-16T14:53:21Z",
   "count": 286,
   "events": [
     {
@@ -2701,9 +2701,9 @@
       "impact": "Low",
       "forecast": "0.7%",
       "consensus": "0.7%",
-      "previous": "-0.5%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-0.6%",
+      "actual": "1.1%",
+      "actual_state": "better",
       "raw_date": "Wed Dec 16 4:30am"
     },
     {
@@ -2719,8 +2719,8 @@
       "forecast": "3.7%",
       "consensus": "3.7%",
       "previous": "3.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "3.6%",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 16 7:00am"
     },
     {
@@ -2736,8 +2736,8 @@
       "forecast": "2.9%",
       "consensus": "2.9%",
       "previous": "2.8%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "2.8%",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 16 7:00am"
     },
     {
@@ -2752,8 +2752,8 @@
       "impact": "Low",
       "forecast": "-0.5%",
       "consensus": "-0.5%",
-      "previous": "2.2%",
-      "actual": "",
+      "previous": "2.4%",
+      "actual": "-0.5%",
       "actual_state": "neutral",
       "raw_date": "Wed Dec 16 7:00am"
     },
@@ -2770,8 +2770,8 @@
       "forecast": "-0.1%",
       "consensus": "-0.1%",
       "previous": "0.4%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0.1%",
+      "actual_state": "better",
       "raw_date": "Wed Dec 16 7:00am"
     },
     {
@@ -2787,7 +2787,7 @@
       "forecast": "4.5%",
       "consensus": "4.5%",
       "previous": "4.2%",
-      "actual": "",
+      "actual": "4.5%",
       "actual_state": "neutral",
       "raw_date": "Wed Dec 16 7:00am"
     },
@@ -2804,8 +2804,8 @@
       "forecast": "47.9",
       "consensus": "47.9",
       "previous": "47.6",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "48.7",
+      "actual_state": "better",
       "raw_date": "Wed Dec 16 8:15am"
     },
     {
@@ -2821,8 +2821,8 @@
       "forecast": "48.1",
       "consensus": "48.1",
       "previous": "47.7",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "45.9",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 16 8:15am"
     },
     {
@@ -2838,8 +2838,8 @@
       "forecast": "54.8",
       "consensus": "54.8",
       "previous": "55.1",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "52.1",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 16 8:30am"
     },
     {
@@ -2855,8 +2855,8 @@
       "forecast": "54.6",
       "consensus": "54.6",
       "previous": "55.1",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "52.3",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 16 8:30am"
     },
     {
@@ -2872,8 +2872,8 @@
       "forecast": "52.9",
       "consensus": "52.9",
       "previous": "53.0",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "52.1",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 16 9:00am"
     },
     {
@@ -2889,8 +2889,8 @@
       "forecast": "51.6",
       "consensus": "51.6",
       "previous": "51.4",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "50.9",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 16 9:00am"
     },
     {
@@ -2906,8 +2906,8 @@
       "forecast": "52.9",
       "consensus": "52.9",
       "previous": "53.0",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "51.5",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 16 9:30am"
     },
     {
@@ -2923,8 +2923,8 @@
       "forecast": "53.0",
       "consensus": "53.0",
       "previous": "53.3",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "50.5",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 16 9:30am"
     },
     {
@@ -2939,8 +2939,8 @@
       "impact": "Low",
       "forecast": "1.0%",
       "consensus": "1.0%",
-      "previous": "1.2%",
-      "actual": "",
+      "previous": "1.4%",
+      "actual": "1.1%",
       "actual_state": "neutral",
       "raw_date": "Wed Dec 16 9:30am"
     },
@@ -2956,9 +2956,9 @@
       "impact": "Low",
       "forecast": "2.87B",
       "consensus": "2.87B",
-      "previous": "2.08B",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "1.69B",
+      "actual": "0.91B",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 16 10:00am"
     },
     {
@@ -2973,9 +2973,9 @@
       "impact": "Low",
       "forecast": "-5.2B",
       "consensus": "-5.2B",
-      "previous": "-8.7B",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-10.5B",
+      "actual": "-20.6B",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 16 10:00am"
     },
     {
@@ -2991,8 +2991,8 @@
       "forecast": "-0.1%",
       "consensus": "-0.1%",
       "previous": "0.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0.0%",
+      "actual_state": "better",
       "raw_date": "Wed Dec 16 1:30pm"
     },
     {
@@ -3007,8 +3007,8 @@
       "impact": "High",
       "forecast": "0.0%",
       "consensus": "0.0%",
-      "previous": "0.2%",
-      "actual": "",
+      "previous": "0.3%",
+      "actual": "0.0%",
       "actual_state": "neutral",
       "raw_date": "Wed Dec 16 1:30pm"
     },
@@ -3058,8 +3058,8 @@
       "impact": "Low",
       "forecast": "76.7%",
       "consensus": "76.7%",
-      "previous": "76.4%",
-      "actual": "",
+      "previous": "76.9%",
+      "actual": "76.7%",
       "actual_state": "neutral",
       "raw_date": "Wed Dec 16 2:15pm"
     },
@@ -3076,8 +3076,8 @@
       "forecast": "0.1%",
       "consensus": "0.1%",
       "previous": "-0.4%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-0.1%",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 16 2:15pm"
     },
     {
@@ -3093,8 +3093,8 @@
       "forecast": "54.0",
       "consensus": "54.0",
       "previous": "53.8",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "52.2",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 16 2:45pm"
     },
     {
@@ -3110,8 +3110,8 @@
       "forecast": "54.5",
       "consensus": "54.5",
       "previous": "53.8",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "51.7",
+      "actual_state": "worse",
       "raw_date": "Wed Dec 16 2:45pm"
     },
     {
@@ -3226,8 +3226,8 @@
       "time": "00:30",
       "timezone": "UTC",
       "impact": "High",
-      "forecast": "23.0K",
-      "consensus": "23.0K",
+      "forecast": "21.5K",
+      "consensus": "21.5K",
       "previous": "-43.5K",
       "actual": "",
       "actual_state": "neutral",
@@ -3277,8 +3277,8 @@
       "time": "09:00",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "90.7",
-      "consensus": "90.7",
+      "forecast": "90.9",
+      "consensus": "90.9",
       "previous": "90.6",
       "actual": "",
       "actual_state": "neutral",

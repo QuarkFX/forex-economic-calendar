@@ -1,6 +1,6 @@
 {
   "source_file": "myfxbook_thisweek.json",
-  "updated_at": "2026-12-16T03:42:47Z",
+  "updated_at": "2026-12-16T14:53:35Z",
   "count": 332,
   "events": [
     {
@@ -2242,9 +2242,9 @@
       "impact": "Low",
       "forecast": "0.7%",
       "consensus": "0.7%",
-      "previous": "-0.5%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-0.6%",
+      "actual": "1.1%",
+      "actual_state": "better",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2260,8 +2260,8 @@
       "forecast": "4.9%",
       "consensus": "4.9%",
       "previous": "5.1%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "5%",
+      "actual_state": "better",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2277,7 +2277,7 @@
       "forecast": "-0.2%",
       "consensus": "-0.2%",
       "previous": "0.6%",
-      "actual": "",
+      "actual": "-0.2%",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
@@ -2294,8 +2294,8 @@
       "forecast": "-0.1%",
       "consensus": "-0.1%",
       "previous": "0.5%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-0.3%",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2311,8 +2311,8 @@
       "forecast": "2.9%",
       "consensus": "2.9%",
       "previous": "2.8%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "2.8%",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2328,8 +2328,8 @@
       "forecast": "-0.1%",
       "consensus": "-0.1%",
       "previous": "0.3%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-0.2%",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2345,8 +2345,8 @@
       "forecast": "3.7%",
       "consensus": "3.7%",
       "previous": "3.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "3.6%",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2362,8 +2362,8 @@
       "forecast": "-0.1%",
       "consensus": "-0.1%",
       "previous": "0.4%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0.1%",
+      "actual_state": "better",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2378,9 +2378,9 @@
       "impact": "Low",
       "forecast": "0.1%",
       "consensus": "0.1%",
-      "previous": "0.1%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "0%",
+      "actual": "0.3%",
+      "actual_state": "better",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2396,8 +2396,8 @@
       "forecast": "2.9%",
       "consensus": "2.9%",
       "previous": "2.9%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "3.1%",
+      "actual_state": "better",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2412,8 +2412,8 @@
       "impact": "Low",
       "forecast": "-0.5%",
       "consensus": "-0.5%",
-      "previous": "2.2%",
-      "actual": "",
+      "previous": "2.4%",
+      "actual": "-0.5%",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
@@ -2429,9 +2429,9 @@
       "impact": "Low",
       "forecast": "9.8%",
       "consensus": "9.8%",
-      "previous": "10.8%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "11%",
+      "actual": "10%",
+      "actual_state": "better",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2447,8 +2447,8 @@
       "forecast": "4.4%",
       "consensus": "4.4%",
       "previous": "4.2%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "4.5%",
+      "actual_state": "better",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2464,8 +2464,8 @@
       "forecast": "3.8%",
       "consensus": "3.8%",
       "previous": "3.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "3.7%",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2486,23 +2486,6 @@
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
-      "id": "mfb_318621",
-      "title": "FDI (YTD) YoY (Nov)",
-      "country": "CNY",
-      "datetime": "2026-12-16T09:00:00Z",
-      "timestamp": 1797411600,
-      "date": "2026-12-16",
-      "time": "09:00",
-      "timezone": "UTC",
-      "impact": "Medium",
-      "forecast": "-2.8%",
-      "consensus": "-2.8%",
-      "previous": "-2.4%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Wednesday, Dec 16, 2026"
-    },
-    {
       "id": "mfb_318729",
       "title": "Harmonised Inflation Rate YoY (Nov)",
       "country": "EUR",
@@ -2515,7 +2498,7 @@
       "forecast": "5.6%",
       "consensus": "5.6%",
       "previous": "5.6%",
-      "actual": "",
+      "actual": "5.6%",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
@@ -2532,8 +2515,8 @@
       "forecast": "5.5%",
       "consensus": "5.5%",
       "previous": "5.5%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "5.4%",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2549,8 +2532,8 @@
       "forecast": "-0.3%",
       "consensus": "-0.3%",
       "previous": "1%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-0.4%",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2566,7 +2549,7 @@
       "forecast": "-0.3%",
       "consensus": "-0.3%",
       "previous": "1.2%",
-      "actual": "",
+      "actual": "-0.3%",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
@@ -2582,9 +2565,9 @@
       "impact": "Medium",
       "forecast": "-€5.2B",
       "consensus": "-€5.2B",
-      "previous": "-€10.3B",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-€10.9B",
+      "actual": "-€18.3B",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2599,26 +2582,9 @@
       "impact": "Medium",
       "forecast": "€3.2B",
       "consensus": "€3.2B",
-      "previous": "€2.083B",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Wednesday, Dec 16, 2026"
-    },
-    {
-      "id": "mfb_318739",
-      "title": "Harmonised Inflation Rate YoY (Nov)",
-      "country": "EUR",
-      "datetime": "2026-12-16T10:30:00Z",
-      "timestamp": 1797417000,
-      "date": "2026-12-16",
-      "time": "10:30",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "5.1%",
-      "consensus": "5.1%",
-      "previous": "5.2%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "€1.688B",
+      "actual": "€0.913B",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2633,9 +2599,9 @@
       "impact": "Low",
       "forecast": "€4.1B",
       "consensus": "€4.1B",
-      "previous": "€2.7B",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "€2.5B",
+      "actual": "€2.5B",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2651,8 +2617,8 @@
       "forecast": "4.5%",
       "consensus": "4.5%",
       "previous": "4.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "4.4%",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2668,8 +2634,8 @@
       "forecast": "0.4%",
       "consensus": "0.4%",
       "previous": "0.5%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0.3%",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2685,8 +2651,8 @@
       "forecast": "0.5%",
       "consensus": "0.5%",
       "previous": "1.2%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-0.3%",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2702,8 +2668,8 @@
       "forecast": "10.8%",
       "consensus": "10.8%",
       "previous": "10.2%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "10%",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2758,6 +2724,23 @@
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
+      "id": "mfb_318759",
+      "title": "Balance of Trade (Oct)",
+      "country": "USD",
+      "datetime": "2026-12-16T11:30:00Z",
+      "timestamp": 1797420600,
+      "date": "2026-12-16",
+      "time": "11:30",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "$25M",
+      "consensus": "$25M",
+      "previous": "$15.845M",
+      "actual": "-$270.57M",
+      "actual_state": "worse",
+      "raw_date": "Wednesday, Dec 16, 2026"
+    },
+    {
       "id": "mfb_318747",
       "title": "MBA 30-Year Mortgage Rate (Dec/11)",
       "country": "USD",
@@ -2769,8 +2752,8 @@
       "impact": "Medium",
       "forecast": "",
       "consensus": "",
-      "previous": "7.35",
-      "actual": "",
+      "previous": "7.35%",
+      "actual": "7.32%",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
@@ -2787,7 +2770,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "202.8",
-      "actual": "",
+      "actual": "200.9",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
@@ -2804,7 +2787,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "149",
-      "actual": "",
+      "actual": "148.7",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
@@ -2821,7 +2804,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "505.4",
-      "actual": "",
+      "actual": "502.7",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
@@ -2837,8 +2820,25 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "-0.8",
-      "actual": "",
+      "previous": "-0.8%",
+      "actual": "-0.9%",
+      "actual_state": "neutral",
+      "raw_date": "Wednesday, Dec 16, 2026"
+    },
+    {
+      "id": "mfb_318739",
+      "title": "Harmonised Inflation Rate YoY (Nov)",
+      "country": "EUR",
+      "datetime": "2026-12-16T13:00:00Z",
+      "timestamp": 1797426000,
+      "date": "2026-12-16",
+      "time": "13:00",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "5.1%",
+      "consensus": "5.1%",
+      "previous": "5.2%",
+      "actual": "5.1%",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
@@ -2854,9 +2854,9 @@
       "impact": "High",
       "forecast": "0.2%",
       "consensus": "0.2%",
-      "previous": "0.5%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "0.4%",
+      "actual": "0.7%",
+      "actual_state": "better",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2871,9 +2871,9 @@
       "impact": "High",
       "forecast": "6.7%",
       "consensus": "6.7%",
-      "previous": "6.8%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "6.9%",
+      "actual": "6.2%",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2889,8 +2889,8 @@
       "forecast": "-0.1%",
       "consensus": "-0.1%",
       "previous": "0.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0%",
+      "actual_state": "better",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2906,8 +2906,8 @@
       "forecast": "-8",
       "consensus": "-8",
       "previous": "-10.6",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-8.3",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -2922,8 +2922,8 @@
       "impact": "High",
       "forecast": "0%",
       "consensus": "0%",
-      "previous": "0.2%",
-      "actual": "",
+      "previous": "0.3%",
+      "actual": "0%",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
@@ -2939,26 +2939,9 @@
       "impact": "High",
       "forecast": "0.4%",
       "consensus": "0.4%",
-      "previous": "0.6%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Wednesday, Dec 16, 2026"
-    },
-    {
-      "id": "mfb_318759",
-      "title": "Balance of Trade (Oct)",
-      "country": "USD",
-      "datetime": "2026-12-16T14:00:00Z",
-      "timestamp": 1797429600,
-      "date": "2026-12-16",
-      "time": "14:00",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "$25M",
-      "consensus": "$25M",
-      "previous": "$15.845M",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "0.4%",
+      "actual": "0.7%",
+      "actual_state": "better",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -3008,8 +2991,8 @@
       "forecast": "1.8%",
       "consensus": "1.8%",
       "previous": "1.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "2%",
+      "actual_state": "better",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -3024,8 +3007,8 @@
       "impact": "Low",
       "forecast": "76.7%",
       "consensus": "76.7%",
-      "previous": "76.8%",
-      "actual": "",
+      "previous": "76.9%",
+      "actual": "76.7%",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
@@ -3041,9 +3024,9 @@
       "impact": "Low",
       "forecast": "0.1%",
       "consensus": "0.1%",
-      "previous": "0.3%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "0.4%",
+      "actual": "-0.2%",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -3059,7 +3042,7 @@
       "forecast": "1.8%",
       "consensus": "1.8%",
       "previous": "1.7%",
-      "actual": "",
+      "actual": "1.8%",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
@@ -3076,8 +3059,8 @@
       "forecast": "0.1%",
       "consensus": "0.1%",
       "previous": "-0.4%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-0.1%",
+      "actual_state": "worse",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
     {
@@ -3727,6 +3710,23 @@
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
+      "id": "mfb_318621",
+      "title": "FDI (YTD) YoY (Nov)",
+      "country": "CNY",
+      "datetime": "2026-12-17T09:00:00Z",
+      "timestamp": 1797498000,
+      "date": "2026-12-17",
+      "time": "09:00",
+      "timezone": "UTC",
+      "impact": "Medium",
+      "forecast": "-2.8%",
+      "consensus": "-2.8%",
+      "previous": "-2.4%",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Thursday, Dec 17, 2026"
+    },
+    {
       "id": "mfb_318866",
       "title": "Ifo Current Conditions (Dec)",
       "country": "EUR",
@@ -3772,7 +3772,7 @@
       "impact": "Low",
       "forecast": "92",
       "consensus": "92",
-      "previous": "91.6",
+      "previous": "91.9",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
@@ -4093,9 +4093,9 @@
       "time": "13:30",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "",
-      "consensus": "",
-      "previous": "19.46",
+      "forecast": "C$15.48B",
+      "consensus": "C$15.48B",
+      "previous": "C$19.46B",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
@@ -4110,8 +4110,8 @@
       "time": "13:30",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "-0.2%",
-      "consensus": "-0.2%",
+      "forecast": "-0.1%",
+      "consensus": "-0.1%",
       "previous": "0.3%",
       "actual": "",
       "actual_state": "neutral",
@@ -4161,8 +4161,8 @@
       "time": "13:30",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "-2.2%",
-      "consensus": "-2.2%",
+      "forecast": "-2.3%",
+      "consensus": "-2.3%",
       "previous": "-1%",
       "actual": "",
       "actual_state": "neutral",
@@ -4569,9 +4569,9 @@
       "time": "15:30",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "",
-      "consensus": "",
-      "previous": "-23",
+      "forecast": "-43B",
+      "consensus": "-43B",
+      "previous": "-23B",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
