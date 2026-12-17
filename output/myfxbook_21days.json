@@ -1,6 +1,6 @@
 {
   "source_file": "myfxbook_21days.json",
-  "updated_at": "2026-12-17T19:58:59Z",
+  "updated_at": "2026-12-17T23:22:15Z",
   "count": 842,
   "events": [
     {
@@ -9697,17 +9697,17 @@
       "id": "mfb_318948",
       "title": "ANZ Roy Morgan Consumer Confidence (Dec)",
       "country": "NZD",
-      "datetime": "2026-12-17T21:00:00Z",
-      "timestamp": 1797541200,
+      "datetime": "2026-12-17T21:25:00Z",
+      "timestamp": 1797542700,
       "date": "2026-12-17",
-      "time": "21:00",
+      "time": "21:25",
       "timezone": "UTC",
       "impact": "Low",
       "forecast": "99.4",
       "consensus": "99.4",
       "previous": "100.2",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "95.1",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
@@ -9723,7 +9723,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "$6.743T",
-      "actual": "",
+      "actual": "$6.75T",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
     },
@@ -9739,8 +9739,8 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "3.043",
-      "actual": "",
+      "previous": "$3.043T",
+      "actual": "$2.919T",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
     },
@@ -9756,9 +9756,9 @@
       "impact": "Medium",
       "forecast": "-NZ$1.63B",
       "consensus": "-NZ$1.63B",
-      "previous": "-NZ$2.772B",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-NZ$2.84B",
+      "actual": "-NZ$1.341B",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
@@ -9773,9 +9773,9 @@
       "impact": "Low",
       "forecast": "NZ$8.1B",
       "consensus": "NZ$8.1B",
-      "previous": "NZ$6.95B",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "NZ$6.87B",
+      "actual": "NZ$7.36B",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
@@ -9791,8 +9791,8 @@
       "forecast": "2.5%",
       "consensus": "2.5%",
       "previous": "2.3%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "3.2%",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
@@ -9807,9 +9807,9 @@
       "impact": "Low",
       "forecast": "NZ$9.5B",
       "consensus": "NZ$9.5B",
-      "previous": "NZ$9.72B",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "NZ$9.71B",
+      "actual": "NZ$8.7B",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
