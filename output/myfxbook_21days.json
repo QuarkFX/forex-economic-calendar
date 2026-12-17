@@ -1,6 +1,6 @@
 {
   "source_file": "myfxbook_21days.json",
-  "updated_at": "2026-12-17T15:32:30Z",
+  "updated_at": "2026-12-17T19:58:59Z",
   "count": 842,
   "events": [
     {
@@ -9507,23 +9507,6 @@
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
-      "id": "mfb_318456",
-      "title": "GDP Growth Rate YoY (Q3)",
-      "country": "EUR",
-      "datetime": "2026-12-17T15:00:00Z",
-      "timestamp": 1797519600,
-      "date": "2026-12-17",
-      "time": "15:00",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "5%",
-      "consensus": "5%",
-      "previous": "4.06%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Thursday, Dec 17, 2026"
-    },
-    {
       "id": "mfb_318934",
       "title": "Pending Home Sales MoM (Nov)",
       "country": "USD",
@@ -9535,7 +9518,7 @@
       "impact": "Medium",
       "forecast": "0.3%",
       "consensus": "0.3%",
-      "previous": "-4.7%",
+      "previous": "-4.5%",
       "actual": "-0.6%",
       "actual_state": "worse",
       "raw_date": "Thursday, Dec 17, 2026"
@@ -9575,23 +9558,6 @@
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
-      "id": "mfb_318940",
-      "title": "Atlanta Fed GDPNow (Q4)",
-      "country": "USD",
-      "datetime": "2026-12-17T16:00:00Z",
-      "timestamp": 1797523200,
-      "date": "2026-12-17",
-      "time": "16:00",
-      "timezone": "UTC",
-      "impact": "Medium",
-      "forecast": "",
-      "consensus": "",
-      "previous": "1.7%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Thursday, Dec 17, 2026"
-    },
-    {
       "id": "mfb_318939",
       "title": "Kansas Fed Composite Index (Dec)",
       "country": "USD",
@@ -9604,8 +9570,8 @@
       "forecast": "19",
       "consensus": "19",
       "previous": "18",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "14",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
@@ -9621,7 +9587,7 @@
       "forecast": "20",
       "consensus": "20",
       "previous": "23",
-      "actual": "",
+      "actual": "20",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
     },
@@ -9638,7 +9604,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "4.105%",
-      "actual": "",
+      "actual": "4.135%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
     },
@@ -9655,7 +9621,24 @@
       "forecast": "",
       "consensus": "",
       "previous": "4.2%",
-      "actual": "",
+      "actual": "4.245%",
+      "actual_state": "neutral",
+      "raw_date": "Thursday, Dec 17, 2026"
+    },
+    {
+      "id": "mfb_318940",
+      "title": "Atlanta Fed GDPNow (Q4)",
+      "country": "USD",
+      "datetime": "2026-12-17T16:30:00Z",
+      "timestamp": 1797525000,
+      "date": "2026-12-17",
+      "time": "16:30",
+      "timezone": "UTC",
+      "impact": "Medium",
+      "forecast": "",
+      "consensus": "",
+      "previous": "1.7%",
+      "actual": "1.5%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
     },
@@ -9671,8 +9654,8 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "6.51",
-      "actual": "",
+      "previous": "6.51%",
+      "actual": "6.55%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
     },
@@ -9689,7 +9672,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "4.249%",
-      "actual": "",
+      "actual": "4.126%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
     },
@@ -9705,8 +9688,8 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "7.23",
-      "actual": "",
+      "previous": "7.23%",
+      "actual": "7.15%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
     },
@@ -10757,9 +10740,9 @@
       "time": "02:00",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "6",
-      "consensus": "6",
-      "previous": "5",
+      "forecast": "6%",
+      "consensus": "6%",
+      "previous": "5%",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Monday, Dec 21, 2026"
@@ -11185,6 +11168,23 @@
       "forecast": "-17.6",
       "consensus": "-17.6",
       "previous": "-16.9",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Monday, Dec 21, 2026"
+    },
+    {
+      "id": "mfb_318456",
+      "title": "GDP Growth Rate YoY (Q3)",
+      "country": "EUR",
+      "datetime": "2026-12-21T15:00:00Z",
+      "timestamp": 1797865200,
+      "date": "2026-12-21",
+      "time": "15:00",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "5%",
+      "consensus": "5%",
+      "previous": "4.06%",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Monday, Dec 21, 2026"
@@ -12185,9 +12185,9 @@
       "time": "13:00",
       "timezone": "UTC",
       "impact": "Low",
-      "forecast": "",
-      "consensus": "",
-      "previous": "1.297",
+      "forecast": "1.191M",
+      "consensus": "1.191M",
+      "previous": "1.297M",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 23, 2026"
@@ -12765,7 +12765,7 @@
       "impact": "Medium",
       "forecast": "",
       "consensus": "",
-      "previous": "",
+      "previous": "1.5%",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 23, 2026"
@@ -13290,9 +13290,9 @@
       "time": "13:30",
       "timezone": "UTC",
       "impact": "High",
-      "forecast": "",
-      "consensus": "",
-      "previous": "1683",
+      "forecast": "1695K",
+      "consensus": "1695K",
+      "previous": "1683K",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 24, 2026"
@@ -13307,9 +13307,9 @@
       "time": "13:30",
       "timezone": "UTC",
       "impact": "High",
-      "forecast": "",
-      "consensus": "",
-      "previous": "181",
+      "forecast": "188K",
+      "consensus": "188K",
+      "previous": "181K",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 24, 2026"
@@ -13324,9 +13324,9 @@
       "time": "13:30",
       "timezone": "UTC",
       "impact": "High",
-      "forecast": "",
-      "consensus": "",
-      "previous": "187",
+      "forecast": "186K",
+      "consensus": "186K",
+      "previous": "187K",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 24, 2026"
@@ -13360,7 +13360,7 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "",
+      "previous": "-55",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 24, 2026"
@@ -13394,7 +13394,7 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "",
+      "previous": "4.135%",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 24, 2026"
@@ -13411,7 +13411,7 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "",
+      "previous": "4.245%",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 24, 2026"
@@ -13428,7 +13428,7 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "",
+      "previous": "6.55",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 24, 2026"
@@ -13445,7 +13445,7 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "",
+      "previous": "7.15",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 24, 2026"
