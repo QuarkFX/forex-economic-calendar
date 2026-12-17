@@ -1,7 +1,7 @@
 {
   "source_file": "forexfactory_21days.json",
-  "updated_at": "2026-12-17T02:40:14Z",
-  "count": 286,
+  "updated_at": "2026-12-17T15:32:04Z",
+  "count": 284,
   "events": [
     {
       "id": "ff_148128",
@@ -3280,7 +3280,7 @@
       "forecast": "90.9",
       "consensus": "90.9",
       "previous": "90.6",
-      "actual": "",
+      "actual": "90.7",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 17 9:00am"
     },
@@ -3297,7 +3297,7 @@
       "forecast": "3.7%",
       "consensus": "3.7%",
       "previous": "3.7%",
-      "actual": "",
+      "actual": "3.7%",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 17 10:00am"
     },
@@ -3314,7 +3314,7 @@
       "forecast": "2.4%",
       "consensus": "2.4%",
       "previous": "2.4%",
-      "actual": "",
+      "actual": "2.4%",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 17 10:00am"
     },
@@ -3348,8 +3348,8 @@
       "forecast": "5-0-4",
       "consensus": "5-0-4",
       "previous": "9-0-0",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "4-0-5",
+      "actual_state": "worse",
       "raw_date": "Thu Dec 17 12:00pm"
     },
     {
@@ -3382,8 +3382,8 @@
       "forecast": "4.25%",
       "consensus": "4.25%",
       "previous": "4.00%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "4.00%",
+      "actual_state": "worse",
       "raw_date": "Thu Dec 17 12:00pm"
     },
     {
@@ -3399,7 +3399,7 @@
       "forecast": "2.90%",
       "consensus": "2.90%",
       "previous": "2.65%",
-      "actual": "",
+      "actual": "2.90%",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 17 1:15pm"
     },
@@ -3433,8 +3433,8 @@
       "forecast": "1.31M",
       "consensus": "1.31M",
       "previous": "1.30M",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "1.19M",
+      "actual_state": "worse",
       "raw_date": "Thu Dec 17 1:30pm"
     },
     {
@@ -3449,9 +3449,9 @@
       "impact": "Low",
       "forecast": "15.48B",
       "consensus": "15.48B",
-      "previous": "19.46B",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "19.51B",
+      "actual": "28.80B",
+      "actual_state": "better",
       "raw_date": "Thu Dec 17 1:30pm"
     },
     {
@@ -3466,9 +3466,9 @@
       "impact": "Low",
       "forecast": "1.26M",
       "consensus": "1.26M",
-      "previous": "1.31M",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "1.28M",
+      "actual": "1.19M",
+      "actual_state": "worse",
       "raw_date": "Thu Dec 17 1:30pm"
     },
     {
@@ -3483,9 +3483,9 @@
       "impact": "Low",
       "forecast": "-0.1%",
       "consensus": "-0.1%",
-      "previous": "0.3%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "0.4%",
+      "actual": "-2.9%",
+      "actual_state": "worse",
       "raw_date": "Thu Dec 17 1:30pm"
     },
     {
@@ -3501,25 +3501,8 @@
       "forecast": "-0.4%",
       "consensus": "-0.4%",
       "previous": "1.1%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Thu Dec 17 1:30pm"
-    },
-    {
-      "id": "ff_149576",
-      "title": "NHPI m/m",
-      "country": "CAD",
-      "datetime": "2026-12-17T13:30:00Z",
-      "timestamp": 1797514200,
-      "date": "2026-12-17",
-      "time": "13:30",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "-0.1%",
-      "consensus": "-0.1%",
-      "previous": "-0.2%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0.8%",
+      "actual_state": "better",
       "raw_date": "Thu Dec 17 1:30pm"
     },
     {
@@ -3535,8 +3518,8 @@
       "forecast": "12.3",
       "consensus": "12.3",
       "previous": "6.3",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "2.3",
+      "actual_state": "worse",
       "raw_date": "Thu Dec 17 1:30pm"
     },
     {
@@ -3551,9 +3534,9 @@
       "impact": "Low",
       "forecast": "-2.3%",
       "consensus": "-2.3%",
-      "previous": "-1.0%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-0.6%",
+      "actual": "-7.2%",
+      "actual_state": "worse",
       "raw_date": "Thu Dec 17 1:30pm"
     },
     {
@@ -3568,9 +3551,9 @@
       "impact": "Low",
       "forecast": "195K",
       "consensus": "195K",
-      "previous": "193K",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "195K",
+      "actual": "181K",
+      "actual_state": "better",
       "raw_date": "Thu Dec 17 1:30pm"
     },
     {
@@ -3602,9 +3585,9 @@
       "impact": "Low",
       "forecast": "0.2%",
       "consensus": "0.2%",
-      "previous": "-4.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-4.5%",
+      "actual": "-0.6%",
+      "actual_state": "worse",
       "raw_date": "Thu Dec 17 3:00pm"
     },
     {
@@ -3620,8 +3603,8 @@
       "forecast": "-43B",
       "consensus": "-43B",
       "previous": "-23B",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-55B",
+      "actual_state": "better",
       "raw_date": "Thu Dec 17 3:30pm"
     },
     {
@@ -4078,7 +4061,7 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "",
+      "previous": "-2.4%",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Mon Dec 21 Tentative"
@@ -4089,23 +4072,6 @@
       "country": "EUR",
       "datetime": "2026-12-21T10:18:00Z",
       "timestamp": 1797848280,
-      "date": "2026-12-21",
-      "time": "Tentative",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "",
-      "consensus": "",
-      "previous": "",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Mon Dec 21 Tentative"
-    },
-    {
-      "id": "ff_147706",
-      "title": "Italian 10-y Bond Auction",
-      "country": "EUR",
-      "datetime": "2026-12-21T10:33:00Z",
-      "timestamp": 1797849180,
       "date": "2026-12-21",
       "time": "Tentative",
       "timezone": "UTC",
@@ -4150,23 +4116,6 @@
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Mon Dec 21 11:00am"
-    },
-    {
-      "id": "ff_150633",
-      "title": "30-y Bond Auction",
-      "country": "GBP",
-      "datetime": "2026-12-21T11:32:00Z",
-      "timestamp": 1797852720,
-      "date": "2026-12-21",
-      "time": "Tentative",
-      "timezone": "UTC",
-      "impact": "Low",
-      "forecast": "",
-      "consensus": "",
-      "previous": "",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Mon Dec 21 Tentative"
     },
     {
       "id": "ff_150611",
@@ -4282,10 +4231,27 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "",
+      "previous": "1.3K",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Tue Dec 22 1:15pm"
+    },
+    {
+      "id": "ff_149576",
+      "title": "NHPI m/m",
+      "country": "CAD",
+      "datetime": "2026-12-22T13:30:00Z",
+      "timestamp": 1797946200,
+      "date": "2026-12-22",
+      "time": "13:30",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "-0.1%",
+      "consensus": "-0.1%",
+      "previous": "-0.2%",
+      "actual": "",
+      "actual_state": "neutral",
+      "raw_date": "Tue Dec 22 1:30pm"
     },
     {
       "id": "ff_151697",
@@ -4452,7 +4418,7 @@
       "impact": "Medium",
       "forecast": "",
       "consensus": "",
-      "previous": "",
+      "previous": "1.9%",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Wed Dec 23 1:30pm"
@@ -4469,7 +4435,7 @@
       "impact": "High",
       "forecast": "",
       "consensus": "",
-      "previous": "",
+      "previous": "4.3%",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Wed Dec 23 1:30pm"
@@ -4554,7 +4520,7 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "",
+      "previous": "-2.1M",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Wed Dec 23 3:30pm"
@@ -4645,15 +4611,15 @@
       "raw_date": "Thu Dec 24 All Day"
     },
     {
-      "id": "ff_147438",
-      "title": "Spanish 10-y Bond Auction",
-      "country": "EUR",
-      "datetime": "2026-12-24T10:03:00Z",
-      "timestamp": 1798106580,
+      "id": "ff_158544",
+      "title": "BOJ Gov Ueda Speaks",
+      "country": "JPY",
+      "datetime": "2026-12-24T01:05:00Z",
+      "timestamp": 1798074300,
       "date": "2026-12-24",
       "time": "Tentative",
       "timezone": "UTC",
-      "impact": "Low",
+      "impact": "High",
       "forecast": "",
       "consensus": "",
       "previous": "",
@@ -4673,7 +4639,7 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "",
+      "previous": "181K",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 24 1:30pm"
