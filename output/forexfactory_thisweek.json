@@ -1,6 +1,6 @@
 {
   "source_file": "forexfactory_thisweek.json",
-  "updated_at": "2026-12-16T22:27:53Z",
+  "updated_at": "2026-12-17T02:40:05Z",
   "count": 132,
   "events": [
     {
@@ -1461,7 +1461,7 @@
       "forecast": "",
       "consensus": "",
       "previous": "5.3%",
-      "actual": "",
+      "actual": "4.8%",
       "actual_state": "neutral",
       "raw_date": "Thu Dec 17 12:00am"
     },
@@ -1477,9 +1477,9 @@
       "impact": "High",
       "forecast": "21.5K",
       "consensus": "21.5K",
-      "previous": "-43.5K",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-43.9K",
+      "actual": "17.9K",
+      "actual_state": "worse",
       "raw_date": "Thu Dec 17 12:30am"
     },
     {
@@ -1495,8 +1495,8 @@
       "forecast": "4.9%",
       "consensus": "4.9%",
       "previous": "4.9%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "4.8%",
+      "actual_state": "better",
       "raw_date": "Thu Dec 17 12:30am"
     },
     {

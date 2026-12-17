@@ -1,6 +1,6 @@
 {
   "source_file": "myfxbook_thisweek.json",
-  "updated_at": "2026-12-16T22:28:15Z",
+  "updated_at": "2026-12-17T02:40:27Z",
   "count": 332,
   "events": [
     {
@@ -3364,8 +3364,8 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "-789.6",
-      "actual": "",
+      "previous": "-¥789.2B",
+      "actual": "¥611.5B",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
@@ -3381,8 +3381,8 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "-260.8",
-      "actual": "",
+      "previous": "-¥267.8B",
+      "actual": "-¥547.1B",
       "actual_state": "neutral",
       "raw_date": "Wednesday, Dec 16, 2026"
     },
@@ -3399,8 +3399,8 @@
       "forecast": "5.2%",
       "consensus": "5.2%",
       "previous": "5.3%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "4.8%",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
@@ -3415,8 +3415,8 @@
       "impact": "Low",
       "forecast": "",
       "consensus": "",
-      "previous": "-40.6",
-      "actual": "",
+      "previous": "-34.7K",
+      "actual": "59.7K",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
     },
@@ -3432,9 +3432,9 @@
       "impact": "Low",
       "forecast": "66.7%",
       "consensus": "66.7%",
-      "previous": "66.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "66.5%",
+      "actual": "66.5%",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
@@ -3449,8 +3449,8 @@
       "impact": "Medium",
       "forecast": "",
       "consensus": "",
-      "previous": "-2.9",
-      "actual": "",
+      "previous": "-9.2K",
+      "actual": "-41.8K",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
     },
@@ -3466,9 +3466,9 @@
       "impact": "High",
       "forecast": "25K",
       "consensus": "25K",
-      "previous": "-43.5K",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "-43.9K",
+      "actual": "17.9K",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
@@ -3484,8 +3484,8 @@
       "forecast": "4.9%",
       "consensus": "4.9%",
       "previous": "4.9%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "4.8%",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
