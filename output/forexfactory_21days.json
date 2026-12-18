@@ -1,6 +1,6 @@
 {
   "source_file": "forexfactory_21days.json",
-  "updated_at": "2026-12-18T02:33:47Z",
+  "updated_at": "2026-12-18T08:46:12Z",
   "count": 283,
   "events": [
     {
@@ -3730,27 +3730,27 @@
       "id": "ff_148566",
       "title": "BOJ Policy Rate",
       "country": "JPY",
-      "datetime": "2026-12-18T03:30:00Z",
-      "timestamp": 1797564600,
+      "datetime": "2026-12-18T02:53:00Z",
+      "timestamp": 1797562380,
       "date": "2026-12-18",
-      "time": "Tentative",
+      "time": "02:53",
       "timezone": "UTC",
       "impact": "High",
       "forecast": "<1.50%",
       "consensus": "<1.50%",
       "previous": "<1.25%",
-      "actual": "",
+      "actual": "<1.50%",
       "actual_state": "neutral",
-      "raw_date": "Fri Dec 18 Tentative"
+      "raw_date": "Fri Dec 18 2:53am"
     },
     {
       "id": "ff_148567",
       "title": "Monetary Policy Statement",
       "country": "JPY",
-      "datetime": "2026-12-18T03:30:00Z",
-      "timestamp": 1797564600,
+      "datetime": "2026-12-18T02:53:00Z",
+      "timestamp": 1797562380,
       "date": "2026-12-18",
-      "time": "Tentative",
+      "time": "02:53",
       "timezone": "UTC",
       "impact": "High",
       "forecast": "",
@@ -3758,7 +3758,7 @@
       "previous": "",
       "actual": "",
       "actual_state": "neutral",
-      "raw_date": "Fri Dec 18 Tentative"
+      "raw_date": "Fri Dec 18 2:53am"
     },
     {
       "id": "ff_148568",
@@ -3767,7 +3767,7 @@
       "datetime": "2026-12-18T06:30:00Z",
       "timestamp": 1797575400,
       "date": "2026-12-18",
-      "time": "Tentative",
+      "time": "06:30",
       "timezone": "UTC",
       "impact": "High",
       "forecast": "",
@@ -3775,7 +3775,7 @@
       "previous": "",
       "actual": "",
       "actual_state": "neutral",
-      "raw_date": "Fri Dec 18 Tentative"
+      "raw_date": "Fri Dec 18 6:30am"
     },
     {
       "id": "ff_150484",
@@ -3790,8 +3790,8 @@
       "forecast": "-29.7",
       "consensus": "-29.7",
       "previous": "-30.2",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-31.2",
+      "actual_state": "worse",
       "raw_date": "Fri Dec 18 7:00am"
     },
     {
@@ -3807,8 +3807,8 @@
       "forecast": "-0.1%",
       "consensus": "-0.1%",
       "previous": "1.4%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0.4%",
+      "actual_state": "better",
       "raw_date": "Fri Dec 18 7:00am"
     },
     {
@@ -3823,9 +3823,9 @@
       "impact": "Medium",
       "forecast": "-0.3%",
       "consensus": "-0.3%",
-      "previous": "0.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "previous": "0.6%",
+      "actual": "0.3%",
+      "actual_state": "better",
       "raw_date": "Fri Dec 18 7:00am"
     },
     {
