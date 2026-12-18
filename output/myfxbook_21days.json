@@ -1,6 +1,6 @@
 {
   "source_file": "myfxbook_21days.json",
-  "updated_at": "2026-12-17T23:22:15Z",
+  "updated_at": "2026-12-18T02:34:11Z",
   "count": 842,
   "events": [
     {
@@ -9825,7 +9825,7 @@
       "forecast": "2.6%",
       "consensus": "2.6%",
       "previous": "2.2%",
-      "actual": "",
+      "actual": "2.6%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
     },
@@ -9842,8 +9842,8 @@
       "forecast": "2.3%",
       "consensus": "2.3%",
       "previous": "2.2%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "2.2%",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
@@ -9859,7 +9859,7 @@
       "forecast": "0.4%",
       "consensus": "0.4%",
       "previous": "0.5%",
-      "actual": "",
+      "actual": "0.4%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 17, 2026"
     },
@@ -9876,8 +9876,8 @@
       "forecast": "2.4%",
       "consensus": "2.4%",
       "previous": "2.3%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "2.5%",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 17, 2026"
     },
     {
@@ -9893,8 +9893,8 @@
       "forecast": "58",
       "consensus": "58",
       "previous": "57",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "54.3",
+      "actual_state": "worse",
       "raw_date": "Friday, Dec 18, 2026"
     },
     {
@@ -9910,8 +9910,8 @@
       "forecast": "5%",
       "consensus": "5%",
       "previous": "6.2%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-17.4%",
+      "actual_state": "worse",
       "raw_date": "Friday, Dec 18, 2026"
     },
     {
@@ -9927,8 +9927,8 @@
       "forecast": "-21",
       "consensus": "-21",
       "previous": "-22",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-22",
+      "actual_state": "worse",
       "raw_date": "Friday, Dec 18, 2026"
     },
     {
