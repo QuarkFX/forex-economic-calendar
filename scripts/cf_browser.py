@@ -190,26 +190,213 @@ def state_from_dom(root):
     return "checkbox"
 
 
-def turnstile_state(base):
-    """'none' (no Cloudflare frame), 'unknown' (could not read it), or the frame's state_from_dom()."""
+def visible_text(root, limit=80):
+    """The text a person sees in Cloudflare's frame: text outside elements hidden with an inline display:none."""
+    text = " ".join(" ".join(_visible_texts(root)).split())
+    return text.split(" Privacy")[0][:limit]  # the footer (Privacy / Help links) says nothing about the state
+
+
+def _visible_texts(root):
+    """Text nodes outside elements hidden with an inline display:none (shadow roots included), in page order."""
+    out = []
+    stack = [(root, False)] if root else []
+    while stack:
+        n, hidden = stack.pop()
+        style = _attrs(n).get("style", "").replace(" ", "")
+        hidden = hidden or "display:none" in style or n.get("nodeName") in ("SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE")
+        if n.get("nodeType") == 3 and not hidden and (n.get("nodeValue") or "").strip():
+            out.append(n["nodeValue"].strip())
+        kids = list(n.get("children") or []) + list(n.get("shadowRoots") or [])
+        if n.get("contentDocument"):
+            kids.append(n["contentDocument"])
+        stack.extend((k, hidden) for k in reversed(kids))
+    return out
+
+
+def turnstile_view(base):
+    """
+    What Cloudflare's widget shows now: {'state': ..., 'text': ...}. The state is 'none' (no Cloudflare frame),
+    'unknown' (could not read it), or state_from_dom(); the text is what is written in the widget.
+    """
     try:
         frames = [t for t in _targets(base) if t.get("type") == "iframe" and CF_FRAME_HOST in t.get("url", "")]
     except Exception:
-        return "unknown"
+        return {"state": "unknown", "text": ""}
     if not frames:
-        return "none"
+        return {"state": "none", "text": ""}
     for t in frames:
         try:
             dt = _DevTools(t["webSocketDebuggerUrl"])
         except Exception:
             continue
         try:
-            return state_from_dom(dt.call("DOM.getDocument", {"depth": -1, "pierce": True}).get("root"))
+            root = dt.call("DOM.getDocument", {"depth": -1, "pierce": True}).get("root")
+            return {"state": state_from_dom(root), "text": visible_text(root)}
         except Exception:
             continue
         finally:
             dt.close()
-    return "unknown"
+    return {"state": "unknown", "text": ""}
+
+
+def turnstile_state(base):
+    """Only the state of turnstile_view()."""
+    return turnstile_view(base)["state"]
+
+
+def page_status(sb, host=""):
+    """
+    The challenge page's own status line, e.g. 'Performing security verification' or
+    'Verification successful. Waiting for www.forexfactory.com to respond' (boilerplate removed).
+    """
+    try:
+        text = sb.cdp.evaluate("((document.body && document.body.innerText) || '').replace(/\\s+/g, ' ').trim()")
+    except Exception:
+        return ""
+    text = str(text or "").split("This website uses")[0].strip()
+    if host and text.startswith(host):
+        text = text[len(host):].strip()
+    return text[:90]
+
+
+class _NetLog:
+    """
+    Records the page's document / XHR responses (method, status, cf-mitigated header) on its own DevTools
+    session, so a run shows whether the site accepted a solved challenge or answered with a new one.
+    """
+
+    def __init__(self, base, host):
+        import threading
+
+        self._host = host
+        self._events, self._methods, self._stop = [], {}, False
+        self._lock = threading.Lock()
+        self._ws = None
+        try:
+            import websocket
+
+            target = _page_target(base, host)
+            self._ws = websocket.create_connection(target["webSocketDebuggerUrl"], timeout=4, suppress_origin=True)
+            self._ws.send(json.dumps({"id": 1, "method": "Network.enable", "params": {}}))
+            self._ws.settimeout(0.5)
+            threading.Thread(target=self._run, daemon=True).start()
+        except Exception:
+            self._ws = None
+
+    def _run(self):
+        import websocket
+
+        while not self._stop:
+            try:
+                msg = json.loads(self._ws.recv())
+            except websocket.WebSocketTimeoutException:
+                continue
+            except Exception:
+                break
+            method, p = msg.get("method"), msg.get("params") or {}
+            if method == "Network.requestWillBeSent":
+                self._methods[p.get("requestId")] = (p.get("request") or {}).get("method", "GET")
+            elif method == "Network.responseReceived" and p.get("type") in ("Document", "XHR", "Fetch"):
+                r = p.get("response") or {}
+                u = urlparse(r.get("url", ""))
+                if not ((self._host and self._host in (u.hostname or "")) or "/cdn-cgi/" in u.path):
+                    continue  # only the site itself and Cloudflare's challenge endpoints
+                headers = {k.lower(): v for k, v in (r.get("headers") or {}).items()}
+                entry = f"{self._methods.get(p.get('requestId'), 'GET')} {(u.hostname or '')[:24]}{u.path[:40]} {r.get('status')}"
+                if headers.get("cf-mitigated"):
+                    entry += f" cf-mitigated={headers['cf-mitigated']}"
+                with self._lock:
+                    self._events.append(entry)
+
+    def take(self):
+        with self._lock:
+            events, self._events = self._events, []
+        return events
+
+    def close(self):
+        self._stop = True
+        if self._ws is not None:
+            try:
+                self._ws.close()
+            except Exception:
+                pass
+
+
+_WINDOW_JS = """JSON.stringify({url: location.href, screenX: window.screenX, screenY: window.screenY,
+  outer: [window.outerWidth, window.outerHeight], inner: [window.innerWidth, window.innerHeight],
+  screen: [screen.width, screen.height], dpr: window.devicePixelRatio})"""
+
+
+def page_snapshot(sb, base, host):
+    """
+    Everything needed to see what is on the screen: the title, the full visible text of the page (closed
+    shadow roots included, which the page's own innerText does not show), every iframe with its address and
+    exact box on the page, Cloudflare's widget state and text, the window / screen metrics used to turn
+    page points into mouse positions, and the names of the site's cookies (cf_clearance = challenge passed).
+    """
+    snap = {"title": sb.get_title() or ""}
+    try:
+        snap["window"] = json.loads(sb.cdp.evaluate(_WINDOW_JS))
+    except Exception as e:
+        snap["window"] = {"error": str(e)[:100]}
+    try:
+        target = _page_target(base, host) if base else None
+    except Exception:
+        target = None
+    if target:
+        dt = _DevTools(target["webSocketDebuggerUrl"])
+        try:
+            root = dt.call("DOM.getDocument", {"depth": -1, "pierce": True}).get("root")
+            snap["text"] = " ".join(" ".join(_visible_texts(root)).split())[:3000]
+            frames = []
+            for n in _walk(root):
+                if n.get("nodeName") != "IFRAME":
+                    continue
+                box = None
+                try:
+                    quad = dt.call("DOM.getBoxModel", {"nodeId": n["nodeId"]})["model"]["border"]
+                    xs, ys = quad[0::2], quad[1::2]
+                    box = [round(min(xs)), round(min(ys)), round(max(xs) - min(xs)), round(max(ys) - min(ys))]
+                except Exception:
+                    pass  # not rendered
+                frames.append({"src": _attrs(n).get("src", "")[:100], "box_xywh": box})
+            snap["iframes"] = frames
+            cookies = dt.call("Network.getCookies", {"urls": [f"https://{host}/"]}).get("cookies", [])
+            snap["cookies"] = sorted({c.get("name", "") for c in cookies})
+        except Exception as e:
+            snap["dom_error"] = str(e)[:100]
+        finally:
+            dt.close()
+    if base:
+        view = turnstile_view(base)
+        snap["widget"] = {"state": view["state"], "text": view["text"]}
+    return snap
+
+
+def _snapshot_brief(snap):
+    """One line for a run annotation: where the captcha is, the window, the cookies and what the page says."""
+    cf = [f["box_xywh"] for f in snap.get("iframes", []) if CF_FRAME_HOST in f.get("src", "")]
+    w = snap.get("window", {})
+    widget = snap.get("widget", {})
+    return (f"captcha box(x,y,w,h)={cf or 'none'} | window pos=({w.get('screenX')},{w.get('screenY')}) "
+            f"outer={w.get('outer')} inner={w.get('inner')} screen={w.get('screen')} | "
+            f"cookies={','.join(snap.get('cookies', [])) or '-'} | widget={widget.get('state')} '{widget.get('text', '')}' | "
+            f"page text='{snap.get('text', '')[:300]}'")
+
+
+def save_snapshot(sb, label, name, snap):
+    """Print the full snapshot in the log and keep it (plus the HTML) in the diagnostics folder."""
+    body = json.dumps(snap, indent=2, ensure_ascii=False)
+    print(f"[{label} UC+CDP] ---- page snapshot '{name}' ----\n{body}\n[{label} UC+CDP] ---- end of snapshot ----")
+    try:
+        os.makedirs(DEBUG_DIR, exist_ok=True)
+        stem = os.path.join(DEBUG_DIR, f"{label.lower()}_{_RUN_STAMP}_{name}")
+        with open(stem + ".json", "w", encoding="utf-8") as f:
+            f.write(body)
+        with open(stem + ".html", "w", encoding="utf-8") as f:
+            f.write(sb.get_page_source() or "")
+    except Exception as e:
+        print(f"[{label} UC+CDP] Could not save the snapshot: {e}")
 
 
 def turnstile_box(base, host):
@@ -237,23 +424,31 @@ def use_os_mouse():
     return sys.platform.startswith("linux") and bool(os.environ.get("DISPLAY"))
 
 
-def os_click(sb, vx, vy):
+def os_click(sb, vx, vy, hover=None):
     """
     A real operating-system mouse click (PyAutoGUI -> X11 inside Xvfb) at viewport point (vx, vy).
 
-    The viewport point is converted to screen coordinates exactly as SeleniumBase does for its own GUI
+    Viewport points are converted to screen coordinates exactly as SeleniumBase does for its own GUI
     captcha click (get_gui_element_rect): x = window.screenX + vx and
-    y = window.screenY + window.outerHeight - window.innerHeight + vy. The pointer then moves there at
-    human speed (easeOutQuad) and clicks, so the browser receives genuine input with real screen coordinates.
-    Returns the screen point.
+    y = window.screenY + window.outerHeight - window.innerHeight + vy. When `hover` is given, the pointer
+    first moves onto that viewport point (the widget's label) and rests, like a hand reaching the widget;
+    then it moves to the checkbox at human speed (easeOutQuad) and clicks. The browser receives genuine
+    input with real screen coordinates. Returns the screen point of the click.
     """
     metrics = json.loads(sb.cdp.evaluate(
         "JSON.stringify({sx: window.screenX, sy: window.screenY,"
         " oh: window.outerHeight, ih: window.innerHeight})"
     ))
-    x = metrics["sx"] + vx
-    y = metrics["sy"] + metrics["oh"] - metrics["ih"] + vy
-    sb.cdp.gui_click_x_y(x, y, timeframe=random.uniform(0.45, 0.9))
+
+    def to_screen(px, py):
+        return metrics["sx"] + px, metrics["sy"] + metrics["oh"] - metrics["ih"] + py
+
+    if hover:
+        hx, hy = to_screen(*hover)
+        sb.cdp.gui_hover_x_y(hx, hy, timeframe=random.uniform(0.5, 1.0))
+        time.sleep(random.uniform(0.4, 1.0))
+    x, y = to_screen(vx, vy)
+    sb.cdp.gui_click_x_y(x, y, timeframe=random.uniform(0.3, 0.6))
     return round(x), round(y)
 
 
@@ -270,8 +465,9 @@ def tick_checkbox(sb, base, host, method):
     vy = box["y"] + box["h"] / 2 + random.uniform(-3, 3)
     info = {"method": method, "page": (round(vx), round(vy)), "screen": None}
     if method == "os":
+        label_point = (box["x"] + box["w"] * random.uniform(0.35, 0.55), box["y"] + box["h"] * random.uniform(0.4, 0.6))
         try:
-            info["screen"] = os_click(sb, vx, vy)
+            info["screen"] = os_click(sb, vx, vy, hover=label_point)
             return info
         except Exception as e:
             print(f"[UC+CDP] OS mouse click failed ({str(e)[:120]}); using the DevTools click")
@@ -279,23 +475,74 @@ def tick_checkbox(sb, base, host, method):
     return info if human_click(base, host, vx, vy) else None
 
 
-def watch_after_tick(sb, base, trail, seconds=15):
+_RUN_STAMP = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")
+_DOCUMENTED_TICKS = {}  # label -> ticks documented with screenshots and an annotation in this run
+DOCUMENTED_TICKS_PER_LABEL = 2
+
+
+def _shot(sb, label, name):
+    """Save a screenshot of the page into the diagnostics folder (uploaded by the workflow)."""
+    try:
+        os.makedirs(DEBUG_DIR, exist_ok=True)
+        sb.cdp.save_screenshot(os.path.join(DEBUG_DIR, f"{label.lower()}_{_RUN_STAMP}_{name}.png"))
+    except Exception:
+        pass
+
+
+def _timeline_text(rows, limit=1800):
+    """Compact per-second timeline; consecutive identical seconds are merged into one range."""
+    groups = []
+    for sec, state, widget, page, net in rows:
+        key = (state, widget, page)
+        if groups and groups[-1]["key"] == key and not net and not groups[-1]["net"]:
+            groups[-1]["end"] = sec
+            continue
+        groups.append({"key": key, "start": sec, "end": sec, "net": list(net)})
+    parts = []
+    for g in groups:
+        state, widget, page = g["key"]
+        span = f"+{g['start']}s" if g["start"] == g["end"] else f"+{g['start']}-{g['end']}s"
+        part = f"{span} {state}"
+        if widget:
+            part += f" widget='{widget}'"
+        if page:
+            part += f" page='{page}'"
+        if g["net"]:
+            part += f" net=[{'; '.join(g['net'])}]"
+        parts.append(part)
+    return " ; ".join(parts)[:limit] or "-"
+
+
+def observe_after_tick(sb, base, host, trail, label, tick_no, net=None, seconds=20):
     """
-    Cloudflare checks for a few seconds after a tick: only watch, never click meanwhile.
-    Returns (reacted, seconds_used); reacted is False when the widget stayed a plain checkbox (the tick missed).
+    Watch, second by second, what happens after a tick, never clicking meanwhile: what the widget shows
+    (spinner, success, error), the page's status line and the site's responses. Returns
+    (reacted, seconds_used, timeline); reacted is False when the widget stayed a plain checkbox (the tick missed).
     """
-    reacted = False
-    for sec in range(seconds):
+    reacted, rows = False, []
+    document = _DOCUMENTED_TICKS.get(label, 0) <= DOCUMENTED_TICKS_PER_LABEL
+    sec = 0
+    for sec in range(1, seconds + 1):
         sb.sleep(1)
-        if not is_challenge_title(sb.get_title() or ""):
-            return True, sec + 1
-        state = turnstile_state(base)
-        _note(trail, state)
-        if state != "checkbox":
+        title = sb.get_title() or ""
+        if not is_challenge_title(title):
+            view, page = {"state": "passed", "text": ""}, title[:60]
+        else:
+            view, page = turnstile_view(base), page_status(sb, host)
+        _note(trail, view["state"])
+        if view["state"] != "checkbox":
             reacted = True
-        if state == "fail" or (state == "checkbox" and sec >= 4):
-            return reacted, sec + 1  # red widget, or back to / still the plain checkbox
-    return reacted, seconds
+        rows.append((sec, view["state"], view["text"], page, net.take() if net else []))
+        print(f"[{label} UC+CDP]   +{sec}s widget={view['state']} '{view['text']}' | page='{page}' | net={rows[-1][4]}")
+        if document and sec in (1, 3, 8):
+            _shot(sb, label, f"tick{tick_no}_{sec}s")
+        if view["state"] == "passed":
+            break
+        if view["state"] == "fail" or (view["state"] == "checkbox" and sec >= 6):
+            break  # red widget, or back to / still the plain checkbox
+    if document:
+        _shot(sb, label, f"tick{tick_no}_end")
+    return reacted, sec, _timeline_text(rows)
 
 
 def human_click(base, host, x, y):
@@ -391,42 +638,81 @@ def _trail_text(trail):
     return " > ".join(f"{s} x{n}" if n > 1 else s for s, n in trail) or "-"
 
 
-def pass_challenge(sb, label, url, max_wait=60, max_clicks=3):
+def pass_challenge(sb, label, url, max_wait=90, max_clicks=3):
     """
     Wait (about max_wait seconds) for a Cloudflare challenge on the current page to clear, ticking the
     Turnstile checkbox like a person when it is shown. Returns True once the page is no longer a challenge.
+
+    Step by step: the widget must be fully drawn and stay a clickable checkbox for two checks in a row
+    (not loading, not "Verifying..."); then it is looked at for a few seconds, the mouse reaches the
+    widget and ticks the box; then every second is watched and recorded (widget, page status line, the
+    site's responses) until the page passes, the widget turns red, or the checkbox comes back.
     """
     base = debug_base(sb)
     host = urlparse(url).hostname or ""
-    trail, clicks, reloaded, tick = [], 0, False, 0
+    trail, clicks, reloaded, tick, ready_reads = [], 0, False, 0, 0
     method = "os" if use_os_mouse() else "cdp"
 
     while tick < max_wait:
         if not is_challenge_title(sb.get_title() or ""):
             break
-        state = turnstile_state(base) if base else "unknown"
+        view = turnstile_view(base) if base else {"state": "unknown", "text": ""}
+        state = view["state"]
         _note(trail, state)
+        ready_reads = ready_reads + 1 if state == "checkbox" else 0
 
-        if state == "checkbox" and clicks < max_clicks:
-            sb.sleep(random.uniform(0.6, 1.4))  # a person looks at the widget before ticking it
+        if state == "checkbox" and clicks < max_clicks and ready_reads >= 2:
+            # Fully drawn and still clickable: a person reads the widget for a few seconds before ticking it
+            pause = random.uniform(2.0, 4.0)
+            sb.sleep(pause)
+            tick += int(pause)
+            before = turnstile_view(base)
+            if before["state"] != "checkbox":
+                ready_reads = 0
+                continue
+            _DOCUMENTED_TICKS[label] = _DOCUMENTED_TICKS.get(label, 0) + 1
+            documented = _DOCUMENTED_TICKS[label] <= DOCUMENTED_TICKS_PER_LABEL
+            snap_before = None
+            if documented:
+                _shot(sb, label, f"tick{clicks + 1}_0s_before")
+                snap_before = page_snapshot(sb, base, host)
+                save_snapshot(sb, label, f"tick{clicks + 1}_0s_before", snap_before)
+            net = _NetLog(base, host)
             try:
                 info = tick_checkbox(sb, base, host, method)
             except Exception as e:
                 print(f"[{label} UC+CDP] Click notice: {e}")
                 info = None
-            if info:
-                clicks += 1
-                _note(trail, f"{info['method'].upper()}-CLICK")
-                where = f"screen {info['screen']}" if info["screen"] else f"page {info['page']}"
-                print(f"[{label} UC+CDP] Turnstile ticked with the {info['method']} mouse at {where} "
-                      f"({clicks}/{max_clicks}) - waiting for Cloudflare...")
-                reacted, used = watch_after_tick(sb, base, trail)
-                tick += used
-                if not reacted and info["method"] == "os":
-                    # The widget did not react at all: the OS click missed it, so use the DevTools click next
-                    _note(trail, "NO-REACTION")
-                    method = "cdp"
+            if not info:
+                net.close()
+                sb.sleep(1)
+                tick += 1
                 continue
+            clicks += 1
+            ready_reads = 0
+            _note(trail, f"{info['method'].upper()}-CLICK")
+            where = f"screen {info['screen']}" if info["screen"] else f"page {info['page']}"
+            print(f"[{label} UC+CDP] Turnstile ticked with the {info['method']} mouse at {where} "
+                  f"({clicks}/{max_clicks}); widget before: '{before['text']}'. Watching Cloudflare...")
+            try:
+                reacted, used, timeline = observe_after_tick(sb, base, host, trail, label, clicks, net)
+            finally:
+                net.close()
+            tick += used
+            if documented:
+                snap_after = page_snapshot(sb, base, host)
+                save_snapshot(sb, label, f"tick{clicks}_end", snap_after)
+                annotate("notice", (
+                    f"[{label}] Tick {clicks}/{max_clicks} with the {info['method']} mouse at {where} "
+                    f"{'(page point ' + str(info['page']) + ') ' if info['screen'] else ''}on {url} | widget before: '{before['text']}' | "
+                    f"BEFORE: {_snapshot_brief(snap_before)} | AFTER, second by second: {timeline} | "
+                    f"END: {_snapshot_brief(snap_after)}"
+                )[:4000])
+            if not reacted and info["method"] == "os":
+                # The widget did not react at all: the OS click missed it, so use the DevTools click next
+                _note(trail, "NO-REACTION")
+                method = "cdp"
+            continue
         elif state == "fail" and not reloaded:
             # A red / expired widget does not recover by itself: load the page once more
             reloaded = True
@@ -470,11 +756,18 @@ def report_blocked(sb, label, url):
     except Exception as e:
         details = {"error": str(e)[:120]}
 
+    snap = {}
+    try:
+        snap = page_snapshot(sb, debug_base(sb), urlparse(url).hostname or "")
+        save_snapshot(sb, label, "blocked", snap)
+    except Exception as e:
+        print(f"[{label} UC+CDP] Could not take the final snapshot: {e}")
+
     annotate(
         "notice",
-        f"[{label}] Cloudflare challenge not passed for {url} | SeleniumBase {sb_version} | "
-        f"title='{sb.get_title() or ''}' | states: {LAST_TRAIL.get(label, '-')} | UA={details.get('ua')} | "
-        f"webdriver={details.get('webdriver')} | text='{details.get('text', details.get('error', ''))}'"
+        (f"[{label}] Cloudflare challenge not passed for {url} | SeleniumBase {sb_version} | "
+         f"title='{sb.get_title() or ''}' | states: {LAST_TRAIL.get(label, '-')} | UA={details.get('ua')} | "
+         f"webdriver={details.get('webdriver')} | FINAL: {_snapshot_brief(snap) if snap else details.get('text', '')}")[:4000]
     )
 
     try:

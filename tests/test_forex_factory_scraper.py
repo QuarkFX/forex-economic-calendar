@@ -306,20 +306,31 @@ class PassChallengeTests(unittest.TestCase):
                 sb._html = _page(DAYS)
             return True
 
-        def os_click(sb_, x, y):
+        def os_click(sb_, x, y, hover=None):
+            # The pointer first reaches the widget (its label area), then the checkbox
+            self.assertTrue(100 < hover[0] < 400 and 200 < hover[1] < 265)
             clicks.append(("os", round(x), round(y)))
             if sb.solvable and os_lands:
                 sb._html = _page(DAYS)
             return (round(x), round(y) + 120)
 
+        self.annotations = []
         with mock.patch.object(cfb, "debug_base", return_value="http://127.0.0.1:9222"), \
-                mock.patch.object(cfb, "turnstile_state", side_effect=lambda base: next(seq, states[-1])), \
+                mock.patch.object(cfb, "turnstile_view",
+                                  side_effect=lambda base: {"state": next(seq, states[-1]), "text": "Verify you are human"}), \
                 mock.patch.object(cfb, "turnstile_box", return_value={"x": 100, "y": 200, "w": 300, "h": 65}), \
                 mock.patch.object(cfb, "human_click", side_effect=click), \
                 mock.patch.object(cfb, "os_click", side_effect=os_click), \
                 mock.patch.object(cfb, "use_os_mouse", return_value=os_mouse), \
-                mock.patch.object(cfb.random, "uniform", side_effect=lambda a, b: 0):
-            passed = cfb.pass_challenge(sb, "Test", "https://www.forexfactory.com/calendar", max_wait=40)
+                mock.patch.object(cfb, "page_status", return_value="Performing security verification"), \
+                mock.patch.object(cfb, "_NetLog", return_value=mock.Mock(take=mock.Mock(return_value=[]))), \
+                mock.patch.object(cfb, "_shot"), \
+                mock.patch.object(cfb, "page_snapshot", return_value={"title": "Just a moment...", "cookies": ["__cf_bm"]}), \
+                mock.patch.object(cfb, "save_snapshot"), \
+                mock.patch.object(cfb, "_DOCUMENTED_TICKS", {}), \
+                mock.patch.object(cfb, "annotate", side_effect=lambda level, msg: self.annotations.append(msg)), \
+                mock.patch.object(cfb.random, "uniform", side_effect=lambda a, b: (a + b) / 2):
+            passed = cfb.pass_challenge(sb, "Test", "https://www.forexfactory.com/calendar", max_wait=60)
         return passed, [c[1:] for c in clicks] if not os_mouse else clicks
 
     def test_never_clicks_while_cloudflare_is_verifying(self):
@@ -328,7 +339,7 @@ class PassChallengeTests(unittest.TestCase):
         passed, clicks = self._run(["loading", "verifying"], sb)
         self.assertFalse(passed)
         self.assertEqual(clicks, [])
-        self.assertEqual(ffs.cf_browser.LAST_TRAIL["Test"], "loading > verifying x39")
+        self.assertEqual(ffs.cf_browser.LAST_TRAIL["Test"], "loading > verifying x59")
 
     def test_ticks_the_checkbox_once_at_its_left_side(self):
         sb = FakeSB([])
@@ -336,14 +347,20 @@ class PassChallengeTests(unittest.TestCase):
         passed, clicks = self._run(["loading", "verifying", "checkbox"], sb)
         self.assertTrue(passed)
         self.assertEqual(clicks, [(132, 232)])  # 32 px into the widget, vertically centred
+        # Only after the checkbox stayed clickable for two checks in a row
+        self.assertEqual(ffs.cf_browser.LAST_TRAIL["Test"], "loading > verifying > checkbox x2 > CDP-CLICK > passed")
+        self.assertIn("widget before: 'Verify you are human'", self.annotations[0])
+        self.assertIn("AFTER, second by second: +1s passed", self.annotations[0])
 
     def test_waits_after_a_tick_before_ticking_again(self):
         sb = FakeSB([], solvable=False)
         sb._html = CHALLENGE_PAGE
-        passed, clicks = self._run(["checkbox"] + ["verifying"] * 10 + ["checkbox"], sb)
+        passed, clicks = self._run(["checkbox"] * 3 + ["verifying"] * 10 + ["checkbox"], sb)
         self.assertFalse(passed)
         self.assertEqual(len(clicks), 3)  # capped, and never while "verifying"
-        self.assertTrue(ffs.cf_browser.LAST_TRAIL["Test"].startswith("checkbox > CDP-CLICK > verifying x10"))
+        self.assertTrue(ffs.cf_browser.LAST_TRAIL["Test"].startswith("checkbox x2 > CDP-CLICK > verifying x10 > checkbox"))
+        self.assertIn("AFTER, second by second: +1-10s verifying widget='Verify you are human' page='Performing security verification'",
+                      self.annotations[0])
 
     def test_linux_ticks_with_the_real_os_mouse(self):
         sb = FakeSB([])
@@ -351,7 +368,7 @@ class PassChallengeTests(unittest.TestCase):
         passed, clicks = self._run(["verifying", "checkbox"], sb, os_mouse=True)
         self.assertTrue(passed)
         self.assertEqual(clicks, [("os", 132, 232)])
-        self.assertEqual(ffs.cf_browser.LAST_TRAIL["Test"], "verifying > checkbox > OS-CLICK")
+        self.assertEqual(ffs.cf_browser.LAST_TRAIL["Test"], "verifying > checkbox x2 > OS-CLICK > passed")
 
     def test_os_click_that_does_not_land_switches_to_devtools_click(self):
         sb = FakeSB([])
@@ -359,7 +376,7 @@ class PassChallengeTests(unittest.TestCase):
         passed, clicks = self._run(["checkbox"], sb, os_mouse=True, os_lands=False)
         self.assertTrue(passed)
         self.assertEqual([c[0] for c in clicks], ["os", "cdp"])
-        self.assertIn("OS-CLICK > checkbox x5 > NO-REACTION", ffs.cf_browser.LAST_TRAIL["Test"])
+        self.assertIn("OS-CLICK > checkbox x6 > NO-REACTION > checkbox x2 > CDP-CLICK > passed", ffs.cf_browser.LAST_TRAIL["Test"])
 
     def test_os_click_converts_the_page_point_to_screen_coordinates(self):
         sb = FakeSB([])
@@ -368,7 +385,26 @@ class PassChallengeTests(unittest.TestCase):
         self.assertEqual(ffs.cf_browser.os_click(sb, 100, 200), (110, 340))
         args, kwargs = sb.cdp.gui_click_x_y.call_args
         self.assertEqual(args, (110, 340))
-        self.assertTrue(0.45 <= kwargs["timeframe"] <= 0.9)
+        self.assertTrue(0.3 <= kwargs["timeframe"] <= 0.6)
+
+
+class ObservationTests(unittest.TestCase):
+    def test_visible_text_skips_hidden_states(self):
+        frame = _node("#document", children=[
+            _node("DIV", {"style": "display: flex;"}, [{"nodeName": "#text", "nodeType": 3, "nodeValue": "Verify you are human"}]),
+            _node("DIV", {"style": "display: none;"}, [{"nodeName": "#text", "nodeType": 3, "nodeValue": "Success!"}]),
+            _node("SCRIPT", {}, [{"nodeName": "#text", "nodeType": 3, "nodeValue": "var x = 1;"}]),
+        ])
+        self.assertEqual(ffs.cf_browser.visible_text(frame), "Verify you are human")
+
+    def test_timeline_merges_identical_seconds(self):
+        rows = [(1, "none", "", "Verification successful", []), (2, "none", "", "Verification successful", []),
+                (3, "none", "", "Verification successful", ["POST forexfactory.com/calendar 403 cf-mitigated=challenge"]),
+                (4, "verifying", "Verifying...", "Performing security verification", [])]
+        self.assertEqual(ffs.cf_browser._timeline_text(rows),
+                         "+1-2s none page='Verification successful' ; "
+                         "+3s none page='Verification successful' net=[POST forexfactory.com/calendar 403 cf-mitigated=challenge] ; "
+                         "+4s verifying widget='Verifying...' page='Performing security verification'")
 
 
 class ImpactTests(unittest.TestCase):

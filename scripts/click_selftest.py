@@ -46,11 +46,12 @@ def check_method(sb, method):
 
 
 def main():
-    methods = ["os", "cdp"] if cf_browser.use_os_mouse() else ["cdp"]
     context, sb = cf_browser.start_browser("SelfTest")
     if not sb:
         cf_browser.annotate("warning", "[SelfTest] The browser could not be started.")
         return 0
+    # Decided only now: the Xvfb display (and so DISPLAY) exists once the browser has started
+    methods = ["os", "cdp"] if cf_browser.use_os_mouse() else ["cdp"]
     try:
         for method in methods:
             try:
