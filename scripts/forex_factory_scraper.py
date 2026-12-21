@@ -473,8 +473,7 @@ class ForexFactoryScraper:
 
     def _load_page_uc(self, sb, url):
         """Navigate to url and pass a Cloudflare challenge if one is shown. Returns (html, challenge_passed)."""
-        sb.activate_cdp_mode(url)
-        sb.sleep(2)
+        cf_browser.open_page(sb, url)
         passed = cf_browser.pass_challenge(sb, "ForexFactory", url)
         return sb.get_page_source() or "", passed
 

@@ -240,9 +240,7 @@ class MyfxbookScraper:
         for attempt in range(1, max_retries + 1):
             try:
                 self._pin_gmt_timezone(sb)
-                # Activate Chrome DevTools Protocol mode on target URL
-                sb.activate_cdp_mode(url)
-                sb.sleep(2)
+                cf_browser.open_page(sb, url)
                 passed = cf_browser.pass_challenge(sb, "Myfxbook", url)
 
                 if sb.is_element_present("#economicCalendarTable"):

@@ -9,6 +9,9 @@ import cf_browser
 import myfxbook_scraper
 from myfxbook_scraper import MyfxbookScraper
 
+# Diagnostics printed by the tests must not become annotations on the CI run
+os.environ.pop("GITHUB_ACTIONS", None)
+
 FEED_KEYS = {
     "id", "title", "country", "datetime", "timestamp", "date", "time", "timezone",
     "impact", "forecast", "consensus", "previous", "actual", "actual_state", "raw_date",
@@ -95,9 +98,9 @@ class FetchTests(unittest.TestCase):
             self.assertEqual(sb.activate_cdp_mode.call_count, 2)
             self.assertIsNone(scraper._fetch_html_uc(2))
         self.assertEqual(sb.activate_cdp_mode.call_count, 2)
-        # Both solvers were tried, real GUI click first
-        self.assertTrue(sb.cdp.gui_click_captcha.called)
-        self.assertTrue(sb.cdp.solve_captcha.called)
+        # Without a debug port the state cannot be read: one SeleniumBase click per page load, no hammering
+        self.assertEqual(sb.cdp.solve_captcha.call_count, 2)
+        self.assertFalse(sb.cdp.gui_click_captcha.called)
 
 
 if __name__ == "__main__":

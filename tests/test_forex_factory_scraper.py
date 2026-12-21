@@ -8,6 +8,9 @@ from unittest import mock
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 import forex_factory_scraper as ffs
 
+# Diagnostics printed by the tests must not become annotations on the CI run
+os.environ.pop("GITHUB_ACTIONS", None)
+
 FEED_KEYS = {
     "id", "title", "country", "datetime", "timestamp", "date", "time", "timezone",
     "impact", "forecast", "consensus", "previous", "actual", "actual_state", "raw_date",
@@ -250,12 +253,6 @@ class BrowserFallbackTests(unittest.TestCase):
         scraper._get_sb = mock.Mock(return_value=None)
         self.assertEqual(scraper._scrape_html_calendar("week=this"), [])
 
-    def test_solvers_alternate_starting_with_a_real_gui_click(self):
-        sb = FakeSB([CHALLENGE_PAGE], solvable=False)
-        sb.activate_cdp_mode("https://www.forexfactory.com/calendar?week=this")
-        self.assertFalse(ffs.cf_browser.pass_challenge(sb, "Test", "url", max_checks=5))
-        self.assertEqual(sb.cdp.clicks, ["gui-click", "cdp-click", "gui-click", "cdp-click"])
-
     def test_unsolvable_challenge_stops_the_browser_for_later_weeks(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(ffs.cf_browser, "DEBUG_DIR", tmp):
             scraper = ffs.ForexFactoryScraper()
@@ -269,6 +266,76 @@ class BrowserFallbackTests(unittest.TestCase):
             self.assertEqual(len(sb.visits), visits)
             self.assertTrue(any(name.endswith(".html") for name in os.listdir(tmp)))
             sb.cdp.save_screenshot.assert_called_once()
+
+
+def _node(name, attrs=None, children=None):
+    flat = [v for kv in (attrs or {}).items() for v in kv]
+    return {"nodeName": name, "attributes": flat, "children": children or []}
+
+
+def _turnstile_frame(shown_index=None):
+    """Cloudflare's frame DOM: a row of five state DIVs sharing one class; only the shown one lacks display:none."""
+    row = [_node("DIV", {"class": "abc1", "style": "display: flex;" if i == shown_index else "display: none;"})
+           for i in range(5)]
+    return _node("#document", children=[_node("BODY", children=[_node("DIV", {"id": "content"}, row)])])
+
+
+class TurnstileStateTests(unittest.TestCase):
+    def test_states_are_read_from_the_widget_row(self):
+        cfb = ffs.cf_browser
+        self.assertEqual(cfb.state_from_dom(_node("#document")), "loading")
+        self.assertEqual(cfb.state_from_dom(_turnstile_frame()), "checkbox")
+        self.assertEqual(cfb.state_from_dom(_turnstile_frame(0)), "verifying")
+        self.assertEqual(cfb.state_from_dom(_turnstile_frame(1)), "success")
+        self.assertEqual(cfb.state_from_dom(_turnstile_frame(3)), "fail")
+
+    def test_fixed_ids_are_understood(self):
+        frame = _node("#document", children=[_node("DIV", {"id": "fail", "style": "display: block;"})])
+        self.assertEqual(ffs.cf_browser.state_from_dom(frame), "fail")
+
+
+class PassChallengeTests(unittest.TestCase):
+    def _run(self, states, sb):
+        cfb = ffs.cf_browser
+        clicks = []
+        seq = iter(states)
+
+        def click(base, host, x, y):
+            clicks.append((round(x), round(y)))
+            if sb.solvable:
+                sb._html = _page(DAYS)
+            return True
+
+        with mock.patch.object(cfb, "debug_base", return_value="http://127.0.0.1:9222"), \
+                mock.patch.object(cfb, "turnstile_state", side_effect=lambda base: next(seq, states[-1])), \
+                mock.patch.object(cfb, "turnstile_box", return_value={"x": 100, "y": 200, "w": 300, "h": 65}), \
+                mock.patch.object(cfb, "human_click", side_effect=click), \
+                mock.patch.object(cfb.random, "uniform", side_effect=lambda a, b: 0):
+            passed = cfb.pass_challenge(sb, "Test", "https://www.forexfactory.com/calendar", max_wait=40)
+        return passed, clicks
+
+    def test_never_clicks_while_cloudflare_is_verifying(self):
+        sb = FakeSB([], solvable=False)
+        sb._html = CHALLENGE_PAGE
+        passed, clicks = self._run(["loading", "verifying"], sb)
+        self.assertFalse(passed)
+        self.assertEqual(clicks, [])
+        self.assertEqual(ffs.cf_browser.LAST_TRAIL["Test"], "loading > verifying x39")
+
+    def test_ticks_the_checkbox_once_at_its_left_side(self):
+        sb = FakeSB([])
+        sb._html = CHALLENGE_PAGE
+        passed, clicks = self._run(["loading", "verifying", "checkbox"], sb)
+        self.assertTrue(passed)
+        self.assertEqual(clicks, [(132, 232)])  # 32 px into the widget, vertically centred
+
+    def test_waits_after_a_tick_before_ticking_again(self):
+        sb = FakeSB([], solvable=False)
+        sb._html = CHALLENGE_PAGE
+        passed, clicks = self._run(["checkbox"] + ["verifying"] * 10 + ["checkbox"], sb)
+        self.assertFalse(passed)
+        self.assertEqual(len(clicks), 3)  # capped, and never while "verifying"
+        self.assertTrue(ffs.cf_browser.LAST_TRAIL["Test"].startswith("checkbox > CLICK > verifying x10"))
 
 
 class ImpactTests(unittest.TestCase):
