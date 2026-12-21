@@ -8,6 +8,9 @@ from datetime import datetime, timezone, timedelta
 from curl_cffi import requests
 from bs4 import BeautifulSoup
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cf_browser
+
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE_DIR = os.path.join(ROOT_DIR, ".cache")
 os.makedirs(CACHE_DIR, exist_ok=True)
@@ -82,37 +85,26 @@ class MyfxbookScraper:
         self._warmed = False
         self.sb_context = None
         self.sb = None
+        self._sb_failed = False
+        # Set once the browser cannot pass the challenge; later periods skip it instead of retrying for minutes
+        self._browser_blocked = False
 
     def _get_sb(self):
-        """Lazy-initialize SeleniumBase UC + CDP Mode context manager with virtual display on Linux."""
+        """Lazy-initialize the shared SeleniumBase UC + CDP Mode browser (headed inside Xvfb on Linux)."""
         if self.sb is not None:
             return self.sb
-
-        print("[Myfxbook] Initializing SeleniumBase UC + CDP Mode session...")
-        try:
-            from seleniumbase import SB
-
-            is_linux = sys.platform.startswith("linux")
-            # Linux runs headed inside virtual display (xvfb) for full Turnstile GUI interaction.
-            # Windows/macOS runs headless=True cleanly.
-            self.sb_context = SB(uc=True, test=False, xvfb=is_linux, headless=not is_linux)
-            self.sb = self.sb_context.__enter__()
-            return self.sb
-        except Exception as e:
-            print(f"[Myfxbook] Failed to start SeleniumBase UC + CDP session: {e}")
-            self.sb_context = None
-            self.sb = None
+        if self._sb_failed:
             return None
+        self.sb_context, self.sb = cf_browser.start_browser("Myfxbook")
+        if self.sb is None:
+            self._sb_failed = True
+        return self.sb
 
     def close(self):
         """Close browser context and HTTP session cleanly to prevent resource leaks."""
-        if self.sb_context:
-            try:
-                self.sb_context.__exit__(None, None, None)
-            except Exception:
-                pass
-            self.sb_context = None
-            self.sb = None
+        cf_browser.stop_browser(self.sb_context)
+        self.sb_context = None
+        self.sb = None
 
         try:
             self.session.close()
@@ -238,6 +230,8 @@ class MyfxbookScraper:
 
     def _fetch_html_uc(self, period_id, max_retries=2):
         """Fetch economic calendar HTML using SeleniumBase UC + CDP Mode."""
+        if self._browser_blocked:
+            return None
         sb = self._get_sb()
         if not sb:
             return None
@@ -249,33 +243,18 @@ class MyfxbookScraper:
                 # Activate Chrome DevTools Protocol mode on target URL
                 sb.activate_cdp_mode(url)
                 sb.sleep(2)
-
-                # Cloudflare Turnstile & Challenge Resolver Loop
-                for check in range(12):
-                    title = sb.get_title() or ""
-                    if any(chal in title for chal in ["Attention Required", "Just a moment", "Cloudflare"]):
-                        print(f"[Myfxbook UC+CDP] Period {period_id} challenge detected (check {check+1}): '{title}'. Solving...")
-                        try:
-                            if hasattr(sb, "solve_captcha"):
-                                sb.solve_captcha()
-                            elif hasattr(sb, "click_captcha"):
-                                sb.click_captcha()
-                            elif hasattr(sb, "uc_gui_click_cf"):
-                                sb.uc_gui_click_cf()
-                            elif hasattr(sb, "uc_gui_click_captcha"):
-                                sb.uc_gui_click_captcha()
-                        except Exception as ce:
-                            print(f"[Myfxbook UC+CDP] Captcha solve notice: {ce}")
-                        sb.sleep(3)
-                    else:
-                        break
+                passed = cf_browser.pass_challenge(sb, "Myfxbook", url)
 
                 if sb.is_element_present("#economicCalendarTable"):
                     return sb.get_page_source()
-                else:
-                    title = sb.get_title() or "Unknown"
-                    print(f"[Myfxbook UC+CDP] Period {period_id} Attempt {attempt}: Table not found. Title: '{title}'")
-                    sb.sleep(2 * attempt)
+                title = sb.get_title() or "Unknown"
+                print(f"[Myfxbook UC+CDP] Period {period_id} Attempt {attempt}: Table not found. Title: '{title}'")
+                if not passed and attempt == max_retries:
+                    # The challenge is tied to this browser and IP; other periods would fail the same way
+                    cf_browser.report_blocked(sb, "Myfxbook", url)
+                    self._browser_blocked = True
+                    return None
+                sb.sleep(2 * attempt)
             except Exception as e:
                 print(f"[Myfxbook UC+CDP] Period {period_id} Attempt {attempt} Exception: {e}")
                 time.sleep(2)

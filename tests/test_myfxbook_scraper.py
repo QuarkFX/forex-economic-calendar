@@ -1,9 +1,12 @@
 import os
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+import cf_browser
+import myfxbook_scraper
 from myfxbook_scraper import MyfxbookScraper
 
 FEED_KEYS = {
@@ -78,6 +81,23 @@ class FetchTests(unittest.TestCase):
         self.assertEqual([c[0] for c in calls], ["pin", "open"] * 3)
         self.assertIn("timezone=0", calls[0][1])
         self.assertIn("dst=0", calls[0][1])
+
+    def test_unsolvable_challenge_stops_the_browser_for_later_periods(self):
+        sb = mock.Mock()
+        sb.get_title.return_value = "Just a moment..."
+        sb.is_element_present.return_value = False
+        sb.cdp.evaluate.return_value = "{}"
+        scraper = MyfxbookScraper()
+        scraper._get_sb = mock.Mock(return_value=sb)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cf_browser, "DEBUG_DIR", tmp), \
+                mock.patch.object(myfxbook_scraper.time, "sleep"):
+            self.assertIsNone(scraper._fetch_html_uc(3))
+            self.assertEqual(sb.activate_cdp_mode.call_count, 2)
+            self.assertIsNone(scraper._fetch_html_uc(2))
+        self.assertEqual(sb.activate_cdp_mode.call_count, 2)
+        # Both solvers were tried, real GUI click first
+        self.assertTrue(sb.cdp.gui_click_captcha.called)
+        self.assertTrue(sb.cdp.solve_captcha.called)
 
 
 if __name__ == "__main__":

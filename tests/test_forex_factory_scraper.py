@@ -173,21 +173,40 @@ class FetchTests(unittest.TestCase):
 CHALLENGE_PAGE = "<html><head><title>Just a moment...</title></head><body></body></html>"
 
 
+class FakeCDP:
+    """CDP-mode methods of the fake browser; a solver click advances to the next canned page."""
+
+    def __init__(self, sb):
+        self.sb = sb
+        self.clicks = []
+        self.evaluate = mock.Mock(return_value='{"ua": "Chrome/158", "webdriver": false, "text": "Verify"}')
+        self.save_screenshot = mock.Mock()
+
+    def _click(self, name):
+        self.clicks.append(name)
+        if self.sb.solvable and self.sb.pages:
+            self.sb._html = self.sb.pages.pop(0)
+
+    def gui_click_captcha(self):
+        self._click("gui-click")
+
+    def solve_captcha(self):
+        self._click("cdp-click")
+
+
 class FakeSB:
     """Minimal stand-in for a SeleniumBase UC + CDP session that serves canned pages per navigation."""
 
-    def __init__(self, pages):
+    def __init__(self, pages, solvable=True):
         self.pages = list(pages)
+        self.solvable = solvable
         self.visits = []
-        self.cdp = mock.Mock()
+        self.cdp = FakeCDP(self)
         self._html = ""
 
     def activate_cdp_mode(self, url):
         self.visits.append(url)
-        self._html = self.pages.pop(0)
-
-    def solve_captcha(self):
-        self._html = self.pages.pop(0)
+        self._html = self.pages.pop(0) if self.pages else CHALLENGE_PAGE
 
     def sleep(self, seconds):
         pass
@@ -230,6 +249,26 @@ class BrowserFallbackTests(unittest.TestCase):
         scraper._http_blocked = True
         scraper._get_sb = mock.Mock(return_value=None)
         self.assertEqual(scraper._scrape_html_calendar("week=this"), [])
+
+    def test_solvers_alternate_starting_with_a_real_gui_click(self):
+        sb = FakeSB([CHALLENGE_PAGE], solvable=False)
+        sb.activate_cdp_mode("https://www.forexfactory.com/calendar?week=this")
+        self.assertFalse(ffs.cf_browser.pass_challenge(sb, "Test", "url", max_checks=5))
+        self.assertEqual(sb.cdp.clicks, ["gui-click", "cdp-click", "gui-click", "cdp-click"])
+
+    def test_unsolvable_challenge_stops_the_browser_for_later_weeks(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(ffs.cf_browser, "DEBUG_DIR", tmp):
+            scraper = ffs.ForexFactoryScraper()
+            scraper._http_blocked = True
+            sb = FakeSB([], solvable=False)
+            scraper._get_sb = mock.Mock(return_value=sb)
+            self.assertEqual(scraper._scrape_html_calendar("week=this"), [])
+            visits = len(sb.visits)
+            self.assertEqual(visits, 2)  # two attempts on the first week, then give up
+            self.assertEqual(scraper._scrape_html_calendar("week=next"), [])
+            self.assertEqual(len(sb.visits), visits)
+            self.assertTrue(any(name.endswith(".html") for name in os.listdir(tmp)))
+            sb.cdp.save_screenshot.assert_called_once()
 
 
 class ImpactTests(unittest.TestCase):
