@@ -475,6 +475,9 @@ class ForexFactoryScraper:
         """Navigate to url and pass a Cloudflare challenge if one is shown. Returns (html, challenge_passed)."""
         cf_browser.open_page(sb, url)
         passed = cf_browser.pass_challenge(sb, "ForexFactory", url)
+        if passed:
+            # Never throw away a passed challenge: give the real page time to finish loading
+            cf_browser.wait_until(sb, lambda: _extract_calendar_days(sb.get_page_source() or "") is not None)
         return sb.get_page_source() or "", passed
 
     def _fetch_events_uc(self, url, max_retries=2):

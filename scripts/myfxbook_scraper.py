@@ -242,6 +242,9 @@ class MyfxbookScraper:
                 self._pin_gmt_timezone(sb)
                 cf_browser.open_page(sb, url)
                 passed = cf_browser.pass_challenge(sb, "Myfxbook", url)
+                if passed:
+                    # Never throw away a passed challenge: give the real page time to finish loading
+                    cf_browser.wait_until(sb, lambda: sb.is_element_present("#economicCalendarTable"))
 
                 if sb.is_element_present("#economicCalendarTable"):
                     return sb.get_page_source()

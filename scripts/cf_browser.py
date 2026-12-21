@@ -232,9 +232,75 @@ def turnstile_box(base, host):
         dt.close()
 
 
+def use_os_mouse():
+    """True on Linux inside the Xvfb display SeleniumBase starts: there a real X11 mouse can be used."""
+    return sys.platform.startswith("linux") and bool(os.environ.get("DISPLAY"))
+
+
+def os_click(sb, vx, vy):
+    """
+    A real operating-system mouse click (PyAutoGUI -> X11 inside Xvfb) at viewport point (vx, vy).
+
+    The viewport point is converted to screen coordinates exactly as SeleniumBase does for its own GUI
+    captcha click (get_gui_element_rect): x = window.screenX + vx and
+    y = window.screenY + window.outerHeight - window.innerHeight + vy. The pointer then moves there at
+    human speed (easeOutQuad) and clicks, so the browser receives genuine input with real screen coordinates.
+    Returns the screen point.
+    """
+    metrics = json.loads(sb.cdp.evaluate(
+        "JSON.stringify({sx: window.screenX, sy: window.screenY,"
+        " oh: window.outerHeight, ih: window.innerHeight})"
+    ))
+    x = metrics["sx"] + vx
+    y = metrics["sy"] + metrics["oh"] - metrics["ih"] + vy
+    sb.cdp.gui_click_x_y(x, y, timeframe=random.uniform(0.45, 0.9))
+    return round(x), round(y)
+
+
+def tick_checkbox(sb, base, host, method):
+    """
+    Tick the Turnstile checkbox (left part of the widget, vertically centred) with the given method:
+    'os' (real X11 mouse, Linux) or 'cdp' (DevTools mouse glide). An OS click that cannot be made falls
+    back to the DevTools click. Returns {'method', 'page', 'screen'} or None when no widget is drawn.
+    """
+    box = turnstile_box(base, host)
+    if not box:
+        return None
+    vx = box["x"] + min(32, box["w"] * 0.12) + random.uniform(-3, 3)
+    vy = box["y"] + box["h"] / 2 + random.uniform(-3, 3)
+    info = {"method": method, "page": (round(vx), round(vy)), "screen": None}
+    if method == "os":
+        try:
+            info["screen"] = os_click(sb, vx, vy)
+            return info
+        except Exception as e:
+            print(f"[UC+CDP] OS mouse click failed ({str(e)[:120]}); using the DevTools click")
+            info["method"] = "cdp"
+    return info if human_click(base, host, vx, vy) else None
+
+
+def watch_after_tick(sb, base, trail, seconds=15):
+    """
+    Cloudflare checks for a few seconds after a tick: only watch, never click meanwhile.
+    Returns (reacted, seconds_used); reacted is False when the widget stayed a plain checkbox (the tick missed).
+    """
+    reacted = False
+    for sec in range(seconds):
+        sb.sleep(1)
+        if not is_challenge_title(sb.get_title() or ""):
+            return True, sec + 1
+        state = turnstile_state(base)
+        _note(trail, state)
+        if state != "checkbox":
+            reacted = True
+        if state == "fail" or (state == "checkbox" and sec >= 4):
+            return reacted, sec + 1  # red widget, or back to / still the plain checkbox
+    return reacted, seconds
+
+
 def human_click(base, host, x, y):
     """
-    A real mouse click at viewport point (x, y): the pointer glides there along a slightly curved path,
+    A DevTools mouse click at viewport point (x, y): the pointer glides there along a slightly curved path,
     quick in the middle and slow at both ends, rests a moment over the target, then presses and releases.
     """
     target = _page_target(base, host)
@@ -299,6 +365,21 @@ def open_page(sb, url):
     sb.sleep(2)
 
 
+def wait_until(sb, ready, timeout=20):
+    """After a passed challenge the real page is still loading: wait (up to timeout seconds) for ready() to hold."""
+    for _ in range(timeout):
+        try:
+            if ready():
+                return True
+        except Exception:
+            pass
+        sb.sleep(1)
+    try:
+        return bool(ready())
+    except Exception:
+        return False
+
+
 def _note(trail, item):
     if trail and trail[-1][0] == item:
         trail[-1][1] += 1
@@ -318,6 +399,7 @@ def pass_challenge(sb, label, url, max_wait=60, max_clicks=3):
     base = debug_base(sb)
     host = urlparse(url).hostname or ""
     trail, clicks, reloaded, tick = [], 0, False, 0
+    method = "os" if use_os_mouse() else "cdp"
 
     while tick < max_wait:
         if not is_challenge_title(sb.get_title() or ""):
@@ -326,34 +408,25 @@ def pass_challenge(sb, label, url, max_wait=60, max_clicks=3):
         _note(trail, state)
 
         if state == "checkbox" and clicks < max_clicks:
+            sb.sleep(random.uniform(0.6, 1.4))  # a person looks at the widget before ticking it
             try:
-                box = turnstile_box(base, host)
-            except Exception:
-                box = None
-            if box:
-                sb.sleep(random.uniform(0.6, 1.4))  # a person looks at the widget before ticking it
-                x = box["x"] + min(32, box["w"] * 0.12) + random.uniform(-3, 3)
-                y = box["y"] + box["h"] / 2 + random.uniform(-3, 3)
-                try:
-                    clicked = human_click(base, host, x, y)
-                except Exception as e:
-                    print(f"[{label} UC+CDP] Click notice: {e}")
-                    clicked = False
-                if clicked:
-                    clicks += 1
-                    _note(trail, "CLICK")
-                    print(f"[{label} UC+CDP] Turnstile ticked ({clicks}/{max_clicks}) - waiting for Cloudflare...")
-                    # Cloudflare checks for a few seconds after the tick: only watch, never click meanwhile
-                    for sec in range(15):
-                        sb.sleep(1)
-                        tick += 1
-                        if not is_challenge_title(sb.get_title() or ""):
-                            break
-                        after = turnstile_state(base)
-                        _note(trail, after)
-                        if after == "fail" or (after == "checkbox" and sec >= 4):
-                            break  # red widget, or back to the plain checkbox: the tick did not register
-                    continue
+                info = tick_checkbox(sb, base, host, method)
+            except Exception as e:
+                print(f"[{label} UC+CDP] Click notice: {e}")
+                info = None
+            if info:
+                clicks += 1
+                _note(trail, f"{info['method'].upper()}-CLICK")
+                where = f"screen {info['screen']}" if info["screen"] else f"page {info['page']}"
+                print(f"[{label} UC+CDP] Turnstile ticked with the {info['method']} mouse at {where} "
+                      f"({clicks}/{max_clicks}) - waiting for Cloudflare...")
+                reacted, used = watch_after_tick(sb, base, trail)
+                tick += used
+                if not reacted and info["method"] == "os":
+                    # The widget did not react at all: the OS click missed it, so use the DevTools click next
+                    _note(trail, "NO-REACTION")
+                    method = "cdp"
+                continue
         elif state == "fail" and not reloaded:
             # A red / expired widget does not recover by itself: load the page once more
             reloaded = True

@@ -295,24 +295,32 @@ class TurnstileStateTests(unittest.TestCase):
 
 
 class PassChallengeTests(unittest.TestCase):
-    def _run(self, states, sb):
+    def _run(self, states, sb, os_mouse=False, os_lands=True):
         cfb = ffs.cf_browser
         clicks = []
         seq = iter(states)
 
         def click(base, host, x, y):
-            clicks.append((round(x), round(y)))
+            clicks.append(("cdp", round(x), round(y)))
             if sb.solvable:
                 sb._html = _page(DAYS)
             return True
+
+        def os_click(sb_, x, y):
+            clicks.append(("os", round(x), round(y)))
+            if sb.solvable and os_lands:
+                sb._html = _page(DAYS)
+            return (round(x), round(y) + 120)
 
         with mock.patch.object(cfb, "debug_base", return_value="http://127.0.0.1:9222"), \
                 mock.patch.object(cfb, "turnstile_state", side_effect=lambda base: next(seq, states[-1])), \
                 mock.patch.object(cfb, "turnstile_box", return_value={"x": 100, "y": 200, "w": 300, "h": 65}), \
                 mock.patch.object(cfb, "human_click", side_effect=click), \
+                mock.patch.object(cfb, "os_click", side_effect=os_click), \
+                mock.patch.object(cfb, "use_os_mouse", return_value=os_mouse), \
                 mock.patch.object(cfb.random, "uniform", side_effect=lambda a, b: 0):
             passed = cfb.pass_challenge(sb, "Test", "https://www.forexfactory.com/calendar", max_wait=40)
-        return passed, clicks
+        return passed, [c[1:] for c in clicks] if not os_mouse else clicks
 
     def test_never_clicks_while_cloudflare_is_verifying(self):
         sb = FakeSB([], solvable=False)
@@ -335,7 +343,32 @@ class PassChallengeTests(unittest.TestCase):
         passed, clicks = self._run(["checkbox"] + ["verifying"] * 10 + ["checkbox"], sb)
         self.assertFalse(passed)
         self.assertEqual(len(clicks), 3)  # capped, and never while "verifying"
-        self.assertTrue(ffs.cf_browser.LAST_TRAIL["Test"].startswith("checkbox > CLICK > verifying x10"))
+        self.assertTrue(ffs.cf_browser.LAST_TRAIL["Test"].startswith("checkbox > CDP-CLICK > verifying x10"))
+
+    def test_linux_ticks_with_the_real_os_mouse(self):
+        sb = FakeSB([])
+        sb._html = CHALLENGE_PAGE
+        passed, clicks = self._run(["verifying", "checkbox"], sb, os_mouse=True)
+        self.assertTrue(passed)
+        self.assertEqual(clicks, [("os", 132, 232)])
+        self.assertEqual(ffs.cf_browser.LAST_TRAIL["Test"], "verifying > checkbox > OS-CLICK")
+
+    def test_os_click_that_does_not_land_switches_to_devtools_click(self):
+        sb = FakeSB([])
+        sb._html = CHALLENGE_PAGE
+        passed, clicks = self._run(["checkbox"], sb, os_mouse=True, os_lands=False)
+        self.assertTrue(passed)
+        self.assertEqual([c[0] for c in clicks], ["os", "cdp"])
+        self.assertIn("OS-CLICK > checkbox x5 > NO-REACTION", ffs.cf_browser.LAST_TRAIL["Test"])
+
+    def test_os_click_converts_the_page_point_to_screen_coordinates(self):
+        sb = FakeSB([])
+        sb.cdp.evaluate = mock.Mock(return_value='{"sx": 10, "sy": 20, "oh": 1000, "ih": 880}')
+        sb.cdp.gui_click_x_y = mock.Mock()
+        self.assertEqual(ffs.cf_browser.os_click(sb, 100, 200), (110, 340))
+        args, kwargs = sb.cdp.gui_click_x_y.call_args
+        self.assertEqual(args, (110, 340))
+        self.assertTrue(0.45 <= kwargs["timeframe"] <= 0.9)
 
 
 class ImpactTests(unittest.TestCase):
