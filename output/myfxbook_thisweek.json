@@ -1,7 +1,7 @@
 {
   "source_file": "myfxbook_thisweek.json",
-  "updated_at": "2026-12-24T03:46:16Z",
-  "count": 221,
+  "updated_at": "2026-12-24T11:00:15Z",
+  "count": 222,
   "events": [
     {
       "id": "mfb_319820",
@@ -2600,8 +2600,8 @@
       "forecast": "119.2",
       "consensus": "119.2",
       "previous": "118.8",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "118.8",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 24, 2026"
     },
     {
@@ -2617,8 +2617,8 @@
       "forecast": "117.3",
       "consensus": "117.3",
       "previous": "116.9",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "117.1",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 24, 2026"
     },
     {
@@ -2634,8 +2634,8 @@
       "forecast": "0.6%",
       "consensus": "0.6%",
       "previous": "0.7%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "0.7%",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 24, 2026"
     },
     {
@@ -2651,8 +2651,8 @@
       "forecast": "2.1%",
       "consensus": "2.1%",
       "previous": "1.6%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "2.2%",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 24, 2026"
     },
     {
@@ -2668,7 +2668,24 @@
       "forecast": "2",
       "consensus": "2",
       "previous": "3.4",
-      "actual": "",
+      "actual": "2.9",
+      "actual_state": "better",
+      "raw_date": "Thursday, Dec 24, 2026"
+    },
+    {
+      "id": "mfb_319942",
+      "title": "Commodity Prices YoY (Dec)",
+      "country": "AUD",
+      "datetime": "2026-12-24T05:30:00Z",
+      "timestamp": 1798090200,
+      "date": "2026-12-24",
+      "time": "05:30",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "",
+      "consensus": "",
+      "previous": "9.1%",
+      "actual": "7.5%",
       "actual_state": "neutral",
       "raw_date": "Thursday, Dec 24, 2026"
     },
@@ -2707,23 +2724,6 @@
       "raw_date": "Thursday, Dec 24, 2026"
     },
     {
-      "id": "mfb_318621",
-      "title": "FDI (YTD) YoY (Nov)",
-      "country": "CNY",
-      "datetime": "2026-12-24T09:00:00Z",
-      "timestamp": 1798102800,
-      "date": "2026-12-24",
-      "time": "09:00",
-      "timezone": "UTC",
-      "impact": "Medium",
-      "forecast": "-2.8%",
-      "consensus": "-2.8%",
-      "previous": "-2.4%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Thursday, Dec 24, 2026"
-    },
-    {
       "id": "mfb_319330",
       "title": "Tourist Arrivals YoY (Nov)",
       "country": "EUR",
@@ -2736,8 +2736,8 @@
       "forecast": "3.2%",
       "consensus": "3.2%",
       "previous": "6.3%",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "2%",
+      "actual_state": "worse",
       "raw_date": "Thursday, Dec 24, 2026"
     },
     {
@@ -2753,8 +2753,25 @@
       "forecast": "-4",
       "consensus": "-4",
       "previous": "-2",
-      "actual": "",
-      "actual_state": "neutral",
+      "actual": "-3",
+      "actual_state": "better",
+      "raw_date": "Thursday, Dec 24, 2026"
+    },
+    {
+      "id": "mfb_318335",
+      "title": "Consumer Confidence (Nov)",
+      "country": "EUR",
+      "datetime": "2026-12-24T10:15:00Z",
+      "timestamp": 1798107300,
+      "date": "2026-12-24",
+      "time": "10:15",
+      "timezone": "UTC",
+      "impact": "Medium",
+      "forecast": "81.1",
+      "consensus": "81.1",
+      "previous": "78",
+      "actual": "85.3",
+      "actual_state": "better",
       "raw_date": "Thursday, Dec 24, 2026"
     },
     {
