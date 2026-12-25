@@ -1,7 +1,7 @@
 {
   "source_file": "myfxbook_thisweek.json",
-  "updated_at": "2026-12-25T02:34:51Z",
-  "count": 221,
+  "updated_at": "2026-12-25T16:50:19Z",
+  "count": 223,
   "events": [
     {
       "id": "mfb_319820",
@@ -3452,6 +3452,40 @@
       "previous": "",
       "actual": "",
       "actual_state": "neutral",
+      "raw_date": "Friday, Dec 25, 2026"
+    },
+    {
+      "id": "mfb_319872",
+      "title": "Construction Orders YoY (Nov)",
+      "country": "JPY",
+      "datetime": "2026-12-25T06:00:00Z",
+      "timestamp": 1798178400,
+      "date": "2026-12-25",
+      "time": "06:00",
+      "timezone": "UTC",
+      "impact": "Low",
+      "forecast": "10.5%",
+      "consensus": "10.5%",
+      "previous": "39.9%",
+      "actual": "24.2%",
+      "actual_state": "better",
+      "raw_date": "Friday, Dec 25, 2026"
+    },
+    {
+      "id": "mfb_319873",
+      "title": "Housing Starts YoY (Nov)",
+      "country": "JPY",
+      "datetime": "2026-12-25T06:00:00Z",
+      "timestamp": 1798178400,
+      "date": "2026-12-25",
+      "time": "06:00",
+      "timezone": "UTC",
+      "impact": "Medium",
+      "forecast": "0.5%",
+      "consensus": "0.5%",
+      "previous": "-10%",
+      "actual": "4.9%",
+      "actual_state": "better",
       "raw_date": "Friday, Dec 25, 2026"
     },
     {
