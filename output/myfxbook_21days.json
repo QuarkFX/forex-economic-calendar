@@ -1,6 +1,6 @@
 {
   "source_file": "myfxbook_21days.json",
-  "updated_at": "2026-12-25T16:50:46Z",
+  "updated_at": "2026-12-26T02:01:26Z",
   "count": 727,
   "events": [
     {
@@ -9133,6 +9133,23 @@
       "raw_date": "Friday, Dec 25, 2026"
     },
     {
+      "id": "mfb_318621",
+      "title": "FDI (YTD) YoY (Nov)",
+      "country": "CNY",
+      "datetime": "2026-12-25T23:00:00Z",
+      "timestamp": 1798239600,
+      "date": "2026-12-25",
+      "time": "23:00",
+      "timezone": "UTC",
+      "impact": "Medium",
+      "forecast": "-2.8%",
+      "consensus": "-2.8%",
+      "previous": "-2.4%",
+      "actual": "-4.6%",
+      "actual_state": "worse",
+      "raw_date": "Friday, Dec 25, 2026"
+    },
+    {
       "id": "mfb_319553",
       "title": "Boxing Day",
       "country": "CAD",
@@ -9757,23 +9774,6 @@
       "forecast": "",
       "consensus": "",
       "previous": "29%",
-      "actual": "",
-      "actual_state": "neutral",
-      "raw_date": "Monday, Dec 28, 2026"
-    },
-    {
-      "id": "mfb_318621",
-      "title": "FDI (YTD) YoY (Nov)",
-      "country": "CNY",
-      "datetime": "2026-12-28T09:00:00Z",
-      "timestamp": 1798448400,
-      "date": "2026-12-28",
-      "time": "09:00",
-      "timezone": "UTC",
-      "impact": "Medium",
-      "forecast": "-2.8%",
-      "consensus": "-2.8%",
-      "previous": "-2.4%",
       "actual": "",
       "actual_state": "neutral",
       "raw_date": "Monday, Dec 28, 2026"

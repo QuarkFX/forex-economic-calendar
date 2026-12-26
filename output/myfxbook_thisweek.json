@@ -1,7 +1,7 @@
 {
   "source_file": "myfxbook_thisweek.json",
-  "updated_at": "2026-12-25T16:50:19Z",
-  "count": 223,
+  "updated_at": "2026-12-26T02:00:57Z",
+  "count": 224,
   "events": [
     {
       "id": "mfb_319820",
@@ -3486,6 +3486,23 @@
       "previous": "-10%",
       "actual": "4.9%",
       "actual_state": "better",
+      "raw_date": "Friday, Dec 25, 2026"
+    },
+    {
+      "id": "mfb_318621",
+      "title": "FDI (YTD) YoY (Nov)",
+      "country": "CNY",
+      "datetime": "2026-12-25T23:00:00Z",
+      "timestamp": 1798239600,
+      "date": "2026-12-25",
+      "time": "23:00",
+      "timezone": "UTC",
+      "impact": "Medium",
+      "forecast": "-2.8%",
+      "consensus": "-2.8%",
+      "previous": "-2.4%",
+      "actual": "-4.6%",
+      "actual_state": "worse",
       "raw_date": "Friday, Dec 25, 2026"
     },
     {
