@@ -19,6 +19,10 @@ jobs:
     runs-on: ubuntu-24.04
     # Prevent a hung browser session from holding the concurrency group for hours
     timeout-minutes: 30
+    env:
+      # Use SeleniumBase's anti-detect Chromium build (SeleniumBase issue #4620); the scraper falls back
+      # to regular Chrome by itself if this build cannot start
+      SCRAPER_BROWSER: chromium
 
     steps:
       - name: Check out repository
@@ -64,6 +68,13 @@ jobs:
       - name: Run unit tests
         run: |
           python -m unittest discover -s tests -v
+
+      # Downloads the Chromium revision SeleniumBase recommends for stealth (its `sbase get chromium` default)
+      - name: Download anti-detect Chromium
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          sbase get chromium
 
       # Manual runs first check, on this very machine, that the browser can tick a Turnstile checkbox
       # with the real X11 mouse and with the DevTools mouse (results appear as run annotations)

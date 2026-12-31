@@ -51,20 +51,65 @@ def annotate(level, message):
     print(f"{prefix}{message}")
 
 
+BROWSER_USED = {}  # label -> name of the browser build that started for it
+
+
+def _browser_options():
+    """
+    Browser builds to try, in order. With SCRAPER_BROWSER=chromium (set by the workflow) SeleniumBase's
+    anti-detect Chromium build comes first (`use_chromium=True`, the build `sbase get chromium` downloads;
+    recommended by the SeleniumBase maintainer in issue #4620), without incognito, which the maintainer
+    says is no longer needed (issue #4628). Regular Chrome in incognito, the setup used so far, always
+    stays as the fallback, so a Chromium build that cannot start never stops a run.
+    """
+    is_linux = sys.platform.startswith("linux")
+    # Linux runs headed inside a virtual display (Xvfb): UC Mode may be detectable when headless.
+    common = dict(uc=True, test=False, xvfb=is_linux, headless=not is_linux)
+    options = []
+    if os.environ.get("SCRAPER_BROWSER", "").strip().lower() == "chromium":
+        options.append(("anti-detect Chromium", dict(common, use_chromium=True)))
+    options.append(("Chrome", dict(common, incognito=True)))
+    return options
+
+
 def start_browser(label):
     """Start a SeleniumBase UC + CDP Mode browser. Returns (context, sb) or (None, None)."""
     print(f"[{label}] Initializing SeleniumBase UC + CDP Mode session...")
     try:
         from seleniumbase import SB
-
-        is_linux = sys.platform.startswith("linux")
-        # Linux runs headed inside a virtual display (Xvfb): UC Mode may be detectable when headless.
-        # incognito=True is what the SeleniumBase docs suggest for sites that detect UC Mode without it.
-        context = SB(uc=True, test=False, incognito=True, xvfb=is_linux, headless=not is_linux)
-        return context, context.__enter__()
     except Exception as e:
-        print(f"[{label}] Failed to start SeleniumBase UC + CDP session: {e}")
+        print(f"[{label}] SeleniumBase is not available: {e}")
         return None, None
+    for name, options in _browser_options():
+        context = None
+        try:
+            context = SB(**options)
+            sb = context.__enter__()
+            if not _renders_pages(sb):
+                raise RuntimeError("the browser started but could not render a local test page")
+            BROWSER_USED[label] = name
+            print(f"[{label}] Browser: {name}")
+            return context, sb
+        except Exception as e:
+            print(f"[{label}] Failed to start {name}: {str(e)[:300]}")
+            stop_browser(context)
+    return None, None
+
+
+_HEALTH_PAGE = "data:text/html,<title>browser-ok</title>"
+
+
+def _renders_pages(sb):
+    """
+    True when the browser can render a page: a build can start yet crash its first tab. A local data: page
+    is used (no network request), which is also the kind of page SeleniumBase expects before CDP Mode starts.
+    """
+    try:
+        sb.driver.get(_HEALTH_PAGE)
+        return sb.driver.title == "browser-ok"
+    except Exception as e:
+        print(f"[browser] Health check failed: {str(e)[:200]}")
+        return False
 
 
 def stop_browser(context):
@@ -766,6 +811,7 @@ def report_blocked(sb, label, url):
     annotate(
         "notice",
         (f"[{label}] Cloudflare challenge not passed for {url} | SeleniumBase {sb_version} | "
+         f"browser={BROWSER_USED.get(label, '?')} | "
          f"title='{sb.get_title() or ''}' | states: {LAST_TRAIL.get(label, '-')} | UA={details.get('ua')} | "
          f"webdriver={details.get('webdriver')} | FINAL: {_snapshot_brief(snap) if snap else details.get('text', '')}")[:4000]
     )

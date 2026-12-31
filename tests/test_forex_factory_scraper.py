@@ -388,6 +388,71 @@ class PassChallengeTests(unittest.TestCase):
         self.assertTrue(0.3 <= kwargs["timeframe"] <= 0.6)
 
 
+class BrowserStartTests(unittest.TestCase):
+    def test_default_is_chrome_in_incognito(self):
+        with mock.patch.dict(os.environ, {"SCRAPER_BROWSER": ""}):
+            options = ffs.cf_browser._browser_options()
+        self.assertEqual([name for name, _ in options], ["Chrome"])
+        self.assertTrue(options[0][1]["incognito"])
+
+    def test_chromium_comes_first_without_incognito_when_requested(self):
+        with mock.patch.dict(os.environ, {"SCRAPER_BROWSER": "chromium"}):
+            options = ffs.cf_browser._browser_options()
+        self.assertEqual([name for name, _ in options], ["anti-detect Chromium", "Chrome"])
+        self.assertTrue(options[0][1]["use_chromium"])
+        self.assertNotIn("incognito", options[0][1])
+
+    def _start(self, chromium_fails_at):
+        started, exited = [], []
+
+        class FakeDriver:
+            def __init__(self, crashes):
+                self.crashes, self.title = crashes, ""
+
+            def get(self, url):
+                if self.crashes:
+                    raise RuntimeError("tab crashed")
+                self.title = "browser-ok"
+
+        class FakeSBContext:
+            def __init__(self, **kwargs):
+                if kwargs.get("use_chromium") and chromium_fails_at == "start":
+                    raise RuntimeError("chrome not reachable")
+                self.kwargs = kwargs
+
+            def __enter__(self):
+                started.append(self.kwargs)
+                sb = mock.Mock()
+                sb.driver = FakeDriver(crashes=bool(self.kwargs.get("use_chromium")) and chromium_fails_at == "tab")
+                return sb
+
+            def __exit__(self, *args):
+                exited.append(self.kwargs)
+
+        with mock.patch.dict(os.environ, {"SCRAPER_BROWSER": "chromium"}), \
+                mock.patch("seleniumbase.SB", FakeSBContext):
+            context, sb = ffs.cf_browser.start_browser("Test")
+        return sb, started, exited
+
+    def test_falls_back_to_chrome_when_chromium_cannot_start(self):
+        sb, started, exited = self._start(chromium_fails_at="start")
+        self.assertIsNotNone(sb)
+        self.assertTrue(started[-1]["incognito"])
+        self.assertEqual(ffs.cf_browser.BROWSER_USED["Test"], "Chrome")
+
+    def test_falls_back_to_chrome_when_chromium_crashes_its_first_tab(self):
+        sb, started, exited = self._start(chromium_fails_at="tab")
+        self.assertIsNotNone(sb)
+        self.assertEqual(len(started), 2)
+        self.assertTrue(exited[0]["use_chromium"])  # the broken Chromium was closed before Chrome started
+        self.assertEqual(ffs.cf_browser.BROWSER_USED["Test"], "Chrome")
+
+    def test_uses_chromium_when_it_renders_pages(self):
+        sb, started, exited = self._start(chromium_fails_at=None)
+        self.assertEqual(len(started), 1)
+        self.assertEqual(ffs.cf_browser.BROWSER_USED["Test"], "anti-detect Chromium")
+
+
 class ObservationTests(unittest.TestCase):
     def test_visible_text_skips_hidden_states(self):
         frame = _node("#document", children=[

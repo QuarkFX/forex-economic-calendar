@@ -60,7 +60,8 @@ def main():
                 ok, trail, info = False, f"error: {str(e)[:200]}", None
             cf_browser.annotate(
                 "notice",
-                f"[SelfTest] Turnstile tick with the {method} mouse: {'OK' if ok else 'FAILED'} | "
+                f"[SelfTest] Turnstile tick with the {method} mouse in {cf_browser.BROWSER_USED.get('SelfTest', '?')}: "
+                f"{'OK' if ok else 'FAILED'} | "
                 f"states: {trail} | click: {info} | DISPLAY={os.environ.get('DISPLAY')}"
             )
     finally:
